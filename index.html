@@ -1,1364 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Al Rafi Aurnob — AI/ML Engineer & Researcher</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy-900: #0a0f1a;
-            --navy-800: #111827;
-            --navy-700: #1a2332;
-            --slate-800: #1e293b;
-            --slate-700: #334155;
-            --slate-600: #475569;
-            --slate-500: #64748b;
-            --slate-400: #94a3b8;
-            --slate-300: #cbd5e1;
-            --slate-200: #e2e8f0;
-            --slate-100: #f1f5f9;
-            --slate-50: #f8fafc;
-            --white: #ffffff;
-            --blue-600: #2563eb;
-            --blue-500: #3b82f6;
-            --blue-400: #60a5fa;
-            --blue-100: #dbeafe;
-            --blue-50: #eff6ff;
-            --teal-500: #0d9488;
-            --teal-100: #ccfbf1;
-            --amber-500: #d97706;
-            --amber-100: #fef3c7;
-            --emerald-500: #059669;
-            --emerald-100: #d1fae5;
-            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
-            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-            --shadow-xl: 0 20px 40px -5px rgba(0, 0, 0, 0.1);
-            --radius-sm: 6px;
-            --radius-md: 10px;
-            --radius-lg: 16px;
-            --radius-xl: 20px;
-            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--slate-50);
-            color: var(--slate-800);
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        /* ── NAVIGATION ─────────────────────── */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(10, 15, 26, 0.92);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 0 2rem;
-            transition: var(--transition);
-        }
-
-        .navbar .nav-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 64px;
-        }
-
-        .nav-brand {
-            font-weight: 700;
-            font-size: 1.15rem;
-            color: var(--white);
-            letter-spacing: -0.3px;
-            white-space: nowrap;
-            text-decoration: none;
-        }
-        .nav-brand span {
-            color: var(--blue-400);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 0.25rem;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
-        .nav-links a {
-            color: var(--slate-300);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            padding: 0.5rem 0.9rem;
-            border-radius: 24px;
-            transition: var(--transition);
-            white-space: nowrap;
-            letter-spacing: -0.1px;
-        }
-        .nav-links a:hover,
-        .nav-links a:focus {
-            color: var(--white);
-            background: rgba(255, 255, 255, 0.07);
-        }
-        .nav-links .nav-cta {
-            background: var(--blue-600);
-            color: #fff;
-            padding: 0.5rem 1.15rem;
-            border-radius: 24px;
-            font-weight: 600;
-            transition: var(--transition);
-        }
-        .nav-links .nav-cta:hover {
-            background: var(--blue-500);
-            color: #fff;
-            box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
-        }
-
-        .nav-hamburger {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            flex-direction: column;
-            gap: 5px;
-            padding: 6px;
-            z-index: 1001;
-        }
-        .nav-hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: var(--white);
-            border-radius: 2px;
-            transition: var(--transition);
-        }
-
-        /* ── HERO ──────────────────────────── */
-        .hero {
-            background: linear-gradient(160deg, var(--navy-900) 0%, var(--navy-700) 40%, var(--slate-800) 100%);
-            color: var(--white);
-            padding: 5rem 2rem 4.5rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -60%;
-            left: -30%;
-            width: 80%;
-            height: 200%;
-            background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.13) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -40%;
-            right: -25%;
-            width: 70%;
-            height: 180%;
-            background: radial-gradient(ellipse at center, rgba(13, 148, 136, 0.08) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .hero-avatar {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            border: 4px solid rgba(255, 255, 255, 0.25);
-            margin-bottom: 1.5rem;
-        
-            object-fit: cover;
-            object-position: center 20%;
-        
-            box-shadow: 0 0 60px rgba(37, 99, 235, 0.25);
-        }
-        .hero h1 {
-            font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 800;
-            letter-spacing: -1.5px;
-            margin-bottom: 0.3rem;
-            line-height: 1.15;
-        }
-        .hero .hero-title {
-            font-size: 1.15rem;
-            font-weight: 500;
-            color: var(--blue-400);
-            letter-spacing: 0.5px;
-            margin-bottom: 1.2rem;
-            font-family: 'JetBrains Mono', 'Consolas', monospace;
-        }
-        .hero .hero-location {
-            font-size: 0.9rem;
-            color: var(--slate-400);
-            margin-bottom: 1.5rem;
-        }
-        .hero-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.6rem;
-        }
-        .hero-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            color: var(--slate-200);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            padding: 0.55rem 1.1rem;
-            border-radius: 24px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: var(--transition);
-            white-space: nowrap;
-        }
-        .hero-links a:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.25);
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-        .hero-links .hl-primary {
-            background: var(--blue-600);
-            border-color: var(--blue-600);
-            color: #fff;
-            font-weight: 600;
-        }
-        .hero-links .hl-primary:hover {
-            background: var(--blue-500);
-            border-color: var(--blue-500);
-            box-shadow: 0 0 24px rgba(37, 99, 235, 0.4);
-        }
-
-        /* ── SECTIONS ──────────────────────── */
-        .section {
-            padding: 4rem 2rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-        .section-alt {
-            background: var(--white);
-            border-top: 1px solid var(--slate-200);
-            border-bottom: 1px solid var(--slate-200);
-        }
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-        .section-header h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.8px;
-            color: var(--navy-900);
-            margin-bottom: 0.4rem;
-        }
-        .section-header .section-line {
-            width: 50px;
-            height: 4px;
-            background: var(--blue-500);
-            border-radius: 2px;
-            margin: 0.6rem auto 0;
-        }
-        .section-subtitle {
-            color: var(--slate-500);
-            font-size: 0.95rem;
-            text-align: center;
-            margin-bottom: 2.5rem;
-        }
-
-        /* ── ABOUT ─────────────────────────── */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            align-items: start;
-        }
-        .about-card {
-            background: var(--white);
-            border-radius: var(--radius-lg);
-            padding: 1.75rem 2rem;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--slate-200);
-        }
-        .about-card h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--navy-900);
-            margin-bottom: 0.75rem;
-            letter-spacing: -0.3px;
-        }
-        .about-card p,
-        .about-card li {
-            font-size: 0.925rem;
-            color: var(--slate-600);
-            line-height: 1.7;
-        }
-        .about-card ul {
-            list-style: none;
-            padding: 0;
-        }
-        .about-card ul li {
-            padding: 0.35rem 0;
-            padding-left: 1.3rem;
-            position: relative;
-        }
-        .about-card ul li::before {
-            content: '▹';
-            position: absolute;
-            left: 0;
-            color: var(--blue-500);
-            font-weight: 700;
-        }
-        .interest-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 0.5rem;
-        }
-        .interest-tag {
-            font-size: 0.8rem;
-            font-weight: 500;
-            padding: 0.35rem 0.8rem;
-            border-radius: 20px;
-            background: var(--blue-50);
-            color: var(--blue-600);
-            white-space: nowrap;
-        }
-
-        /* ── EXPERIENCE ────────────────────── */
-        .timeline {
-            position: relative;
-            padding-left: 2rem;
-            border-left: 2px solid var(--slate-200);
-        }
-        .timeline-item {
-            position: relative;
-            margin-bottom: 2.5rem;
-            padding-left: 1.5rem;
-        }
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -2.45rem;
-            top: 0.4rem;
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-            background: var(--blue-500);
-            border: 3px solid var(--white);
-            box-shadow: 0 0 0 3px var(--blue-500);
-            z-index: 1;
-        }
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
-        .timeline-card {
-            background: var(--white);
-            border-radius: var(--radius-md);
-            padding: 1.5rem 1.75rem;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--slate-200);
-            transition: var(--transition);
-        }
-        .timeline-card:hover {
-            box-shadow: var(--shadow-lg);
-            transform: translateY(-2px);
-        }
-        .timeline-card .tc-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.4rem;
-        }
-        .timeline-card h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--navy-900);
-            letter-spacing: -0.3px;
-        }
-        .timeline-card .tc-org {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--blue-600);
-        }
-        .timeline-card .tc-date {
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--slate-500);
-            background: var(--slate-100);
-            padding: 0.25rem 0.7rem;
-            border-radius: 14px;
-            white-space: nowrap;
-        }
-        .timeline-card .tc-location {
-            font-size: 0.8rem;
-            color: var(--slate-400);
-        }
-        .timeline-card ul {
-            margin-top: 0.6rem;
-            padding-left: 1.2rem;
-            list-style: none;
-        }
-        .timeline-card ul li {
-            font-size: 0.9rem;
-            color: var(--slate-600);
-            padding: 0.25rem 0;
-            position: relative;
-            padding-left: 1rem;
-        }
-        .timeline-card ul li::before {
-            content: '—';
-            position: absolute;
-            left: -0.8rem;
-            color: var(--slate-400);
-        }
-
-        /* ── PUBLICATIONS ──────────────────── */
-        .pub-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-        .pub-tab {
-            padding: 0.6rem 1.4rem;
-            border-radius: 24px;
-            font-weight: 600;
-            font-size: 0.875rem;
-            cursor: pointer;
-            border: 2px solid var(--slate-200);
-            background: var(--white);
-            color: var(--slate-600);
-            transition: var(--transition);
-            white-space: nowrap;
-        }
-        .pub-tab.active {
-            background: var(--blue-600);
-            color: #fff;
-            border-color: var(--blue-600);
-        }
-        .pub-tab:hover:not(.active) {
-            border-color: var(--blue-300);
-            color: var(--blue-600);
-        }
-        .pub-panel {
-            display: none;
-        }
-        .pub-panel.active {
-            display: block;
-        }
-        .pub-card {
-            background: var(--white);
-            border-radius: var(--radius-md);
-            padding: 1.35rem 1.6rem;
-            margin-bottom: 1rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--slate-200);
-            transition: var(--transition);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            align-items: flex-start;
-        }
-        .pub-card:hover {
-            box-shadow: var(--shadow-md);
-            border-color: var(--slate-300);
-        }
-        .pub-badge {
-            flex-shrink: 0;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            padding: 0.3rem 0.65rem;
-            border-radius: 6px;
-            white-space: nowrap;
-        }
-        .badge-journal {
-            background: var(--blue-100);
-            color: var(--blue-600);
-        }
-        .badge-conf {
-            background: var(--emerald-100);
-            color: var(--emerald-500);
-        }
-        .badge-if {
-            background: var(--amber-100);
-            color: var(--amber-500);
-            font-weight: 600;
-        }
-        .pub-info {
-            flex: 1;
-            min-width: 220px;
-        }
-        .pub-info .pub-title {
-            font-weight: 700;
-            color: var(--navy-900);
-            font-size: 0.95rem;
-            letter-spacing: -0.2px;
-            margin-bottom: 0.2rem;
-        }
-        .pub-info .pub-authors {
-            font-size: 0.825rem;
-            color: var(--slate-500);
-        }
-        .pub-info .pub-venue {
-            font-size: 0.8rem;
-            color: var(--slate-400);
-            font-style: italic;
-        }
-        .pub-link {
-            flex-shrink: 0;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--blue-600);
-            text-decoration: none;
-            padding: 0.35rem 0.8rem;
-            border-radius: 16px;
-            background: var(--blue-50);
-            transition: var(--transition);
-            white-space: nowrap;
-            align-self: center;
-        }
-        .pub-link:hover {
-            background: var(--blue-600);
-            color: #fff;
-        }
-        .pub-status {
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 0.2rem 0.55rem;
-            border-radius: 10px;
-            white-space: nowrap;
-            align-self: center;
-        }
-        .status-published {
-            background: #d1fae5;
-            color: #065f46;
-        }
-        .status-review {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        /* ── PROJECTS ──────────────────────── */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1.5rem;
-        }
-        .project-card {
-            background: var(--white);
-            border-radius: var(--radius-lg);
-            padding: 1.6rem 1.75rem;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--slate-200);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-        }
-        .project-card:hover {
-            box-shadow: var(--shadow-lg);
-            transform: translateY(-3px);
-            border-color: var(--slate-300);
-        }
-        .project-card h4 {
-            font-weight: 700;
-            color: var(--navy-900);
-            letter-spacing: -0.3px;
-            margin-bottom: 0.3rem;
-            font-size: 1rem;
-        }
-        .project-card .proj-tech {
-            font-size: 0.75rem;
-            color: var(--blue-600);
-            font-weight: 600;
-            font-family: 'JetBrains Mono', monospace;
-            margin-bottom: 0.6rem;
-            letter-spacing: -0.2px;
-        }
-        .project-card p {
-            font-size: 0.875rem;
-            color: var(--slate-600);
-            flex: 1;
-        }
-        .project-card .proj-highlight {
-            font-weight: 600;
-            color: var(--emerald-500);
-            font-size: 0.8rem;
-        }
-
-        /* ── SKILLS ────────────────────────── */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-        .skill-category {
-            background: var(--white);
-            border-radius: var(--radius-md);
-            padding: 1.5rem 1.6rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--slate-200);
-        }
-        .skill-category h4 {
-            font-weight: 700;
-            color: var(--navy-900);
-            margin-bottom: 0.75rem;
-            letter-spacing: -0.2px;
-            font-size: 0.95rem;
-        }
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-        }
-        .skill-tag {
-            font-size: 0.78rem;
-            font-weight: 500;
-            padding: 0.3rem 0.7rem;
-            border-radius: 16px;
-            background: var(--slate-100);
-            color: var(--slate-700);
-            white-space: nowrap;
-            transition: var(--transition);
-        }
-        .skill-tag:hover {
-            background: var(--blue-100);
-            color: var(--blue-600);
-        }
-
-        /* ── EDUCATION ─────────────────────── */
-        .edu-card {
-            background: var(--white);
-            border-radius: var(--radius-md);
-            padding: 1.5rem 1.75rem;
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--slate-200);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .edu-card h3 {
-            font-weight: 700;
-            color: var(--navy-900);
-            letter-spacing: -0.3px;
-        }
-        .edu-card .edu-detail {
-            font-size: 0.9rem;
-            color: var(--slate-500);
-        }
-        .edu-card .edu-cgpa {
-            font-weight: 700;
-            color: var(--blue-600);
-            font-size: 1rem;
-            background: var(--blue-50);
-            padding: 0.35rem 0.8rem;
-            border-radius: 12px;
-            white-space: nowrap;
-        }
-
-        /* ── AWARDS ────────────────────────── */
-        .award-card {
-            background: var(--white);
-            border-radius: var(--radius-md);
-            padding: 1.35rem 1.6rem;
-            box-shadow: var(--shadow-sm);
-            border: 1px solid var(--amber-100);
-            background: #fffdf5;
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        .award-card .award-icon {
-            font-size: 1.8rem;
-            margin-bottom: 0.3rem;
-        }
-        .award-card p {
-            font-size: 0.9rem;
-            color: var(--slate-700);
-        }
-        .award-card .award-grant {
-            font-weight: 700;
-            color: var(--amber-500);
-        }
-
-        /* ── FOOTER ────────────────────────── */
-        .footer {
-            background: var(--navy-900);
-            color: var(--slate-300);
-            text-align: center;
-            padding: 2.5rem 2rem;
-        }
-        .footer a {
-            color: var(--blue-400);
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-        .footer a:hover {
-            color: #fff;
-        }
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.2rem;
-            margin-bottom: 1rem;
-        }
-        .footer-links a {
-            font-size: 0.9rem;
-        }
-        .footer p {
-            font-size: 0.8rem;
-            color: var(--slate-500);
-        }
-
-        /* ── RESPONSIVE ────────────────────── */
-        @media (max-width: 900px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            .skills-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 64px;
-                left: 0;
-                right: 0;
-                background: rgba(10, 15, 26, 0.97);
-                flex-direction: column;
-                padding: 1rem 1.5rem 1.5rem;
-                gap: 0.3rem;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            }
-            .nav-links.open {
-                display: flex;
-            }
-            .nav-hamburger {
-                display: flex;
-            }
-            .timeline {
-                padding-left: 1.25rem;
-            }
-            .timeline-item {
-                padding-left: 1rem;
-            }
-            .timeline-item::before {
-                left: -1.7rem;
-                width: 10px;
-                height: 10px;
-            }
-            .pub-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .hero {
-                padding: 3rem 1.25rem 2.5rem;
-            }
-            .hero h1 {
-                font-size: 1.65rem;
-            }
-            .section {
-                padding: 2.5rem 1.25rem;
-            }
-            .section-header h2 {
-                font-size: 1.5rem;
-            }
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-            .timeline-card .tc-header {
-                flex-direction: column;
-            }
-            .pub-tabs {
-                gap: 0.3rem;
-            }
-            .pub-tab {
-                padding: 0.45rem 0.9rem;
-                font-size: 0.78rem;
-            }
-            .edu-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .hero-links a {
-                font-size: 0.78rem;
-                padding: 0.45rem 0.8rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Rafi Aurnob — AI/ML Engineer & Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--ac:#2563eb;--ac2:#0d9488;--soft:#eff6ff;--nav:rgba(10,15,26,.92);--sh:0 4px 12px rgba(0,0,0,.07)}
+[data-theme=dark]{--bg:#0b1120;--card:#131c2e;--tx:#e2e8f0;--mu:#94a3b8;--bd:#25324a;--ac:#60a5fa;--soft:#1a2740;--sh:0 4px 14px rgba(0,0,0,.4)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;transition:background .3s}
+a{color:inherit;text-decoration:none}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));z-index:2000}
+nav{position:sticky;top:0;z-index:1000;background:var(--nav);backdrop-filter:blur(16px);padding:0 1.5rem}
+.ni{max-width:1200px;margin:auto;height:62px;display:flex;align-items:center;justify-content:space-between}
+.brand{color:#fff;font-weight:700}
+.nl{display:flex;gap:.2rem;list-style:none;align-items:center}
+.nl a{color:#cbd5e1;font-size:.85rem;font-weight:500;padding:.45rem .8rem;border-radius:20px;transition:.2s}
+.nl a:hover,.nl a.on{color:#fff;background:rgba(255,255,255,.1)}
+.nl .cta{background:#2563eb;color:#fff}
+#theme,#burger{background:none;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1rem}
+#burger{display:none;border-radius:8px}
+.hero{background:linear-gradient(160deg,#0a0f1a,#1a2332 45%,#1e293b);color:#fff;text-align:center;padding:5rem 1.5rem 4rem;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-50% auto auto -20%;width:80%;height:200%;background:radial-gradient(ellipse,rgba(37,99,235,.18),transparent 70%)}
+.hero>*{position:relative}
+.av{width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:center 20%;border:4px solid rgba(255,255,255,.25);box-shadow:0 0 60px rgba(37,99,235,.3);margin-bottom:1.2rem}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-1.5px;line-height:1.15}
+.role{font:500 1.1rem 'JetBrains Mono',monospace;color:#60a5fa;margin:.5rem 0 .3rem;min-height:1.8rem}
+.role:after{content:"|";animation:bl 1s infinite}@keyframes bl{50%{opacity:0}}
+.badge{display:inline-flex;gap:.4rem;align-items:center;font-size:.8rem;background:rgba(5,150,105,.18);color:#6ee7b7;border:1px solid rgba(110,231,183,.3);padding:.25rem .8rem;border-radius:20px;margin:.5rem 0 1.2rem}
+.badge i{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pl 1.6s infinite}@keyframes pl{50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}}
+.hl{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.hl a{color:#e2e8f0;font-size:.85rem;font-weight:500;padding:.5rem 1rem;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:.2s}
+.hl a:hover{transform:translateY(-2px);background:rgba(255,255,255,.14)}
+.hl .p{background:#2563eb;border-color:#2563eb}.hl .t{background:#0d9488;border-color:#0d9488}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem;margin-top:2.5rem}
+.stats b{display:block;font-size:2rem;font-weight:800;color:#60a5fa}.stats span{font-size:.8rem;color:#94a3b8}
+section{padding:4rem 1.5rem;max-width:1100px;margin:auto}
+.alt{max-width:none;background:var(--card);border-block:1px solid var(--bd)}.alt>.w{max-width:1100px;margin:auto}
+h2{text-align:center;font-size:2rem;letter-spacing:-.8px;margin-bottom:2.2rem}
+h2:after{content:"";display:block;width:50px;height:4px;background:var(--ac);border-radius:2px;margin:.5rem auto 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1.5rem;box-shadow:var(--sh);transition:.25s}
+.card:hover{transform:translateY(-3px)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem}
+h3{font-size:1.05rem;margin-bottom:.4rem}
+p,li{font-size:.92rem;color:var(--mu)}
+li{margin:.3rem 0 .3rem 1.1rem}
+.tag{display:inline-block;font-size:.76rem;font-weight:500;padding:.25rem .7rem;border-radius:16px;background:var(--soft);color:var(--ac);margin:.15rem}
+.tl{border-left:2px solid var(--bd);padding-left:1.5rem}
+.ti{position:relative;margin-bottom:1.6rem}
+.ti:before{content:"";position:absolute;left:-2.15rem;top:1.5rem;width:13px;height:13px;border-radius:50%;background:var(--ac);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--ac)}
+.ti.cur:before{background:#10b981;box-shadow:0 0 0 2px #10b981}
+.hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;cursor:pointer}
+.org{color:var(--ac);font-weight:600;font-size:.88rem}
+.dt{font-size:.78rem;background:var(--bd);color:var(--mu);padding:.2rem .7rem;border-radius:14px;height:fit-content}
+.det{display:none;margin-top:.5rem}.ti.open .det{display:block}
+.sub{font:600 .78rem 'JetBrains Mono',monospace;color:var(--ac2);margin-top:.8rem}
+.hint{font-size:.75rem;color:var(--mu);margin-top:.4rem}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.5rem;align-items:center}
+.chip{border:2px solid var(--bd);background:var(--card);color:var(--mu);padding:.45rem 1.1rem;border-radius:22px;font:600 .82rem Inter;cursor:pointer;transition:.2s}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+#q{padding:.5rem 1rem;border-radius:22px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:.85rem Inter;min-width:200px}
+.pub{display:flex;gap:.8rem;flex-wrap:wrap;align-items:flex-start;margin-bottom:.9rem;padding:1.1rem 1.4rem}
+.pub .i{flex:1;min-width:220px}.pub b{font-size:.93rem;display:block}
+.pub small{display:block;color:var(--mu);font-size:.8rem}
+.b{font-size:.68rem;font-weight:700;text-transform:uppercase;padding:.25rem .6rem;border-radius:6px}
+.bj{background:#dbeafe;color:#2563eb}.bc{background:#d1fae5;color:#059669}.bi{background:#fef3c7;color:#b45309}.br{background:#fee2e2;color:#b91c1c}
+.lk{font-size:.8rem;font-weight:600;color:var(--ac);padding:.3rem .8rem;border-radius:16px;background:var(--soft);align-self:center}
+.hi{color:#059669;font-weight:600;font-size:.8rem;margin-top:.5rem}
+.tech{font:600 .74rem 'JetBrains Mono',monospace;color:var(--ac);margin-bottom:.5rem}
+.edu{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+.gpa{font-weight:700;color:var(--ac);background:var(--soft);padding:.3rem .8rem;border-radius:12px;height:fit-content}
+footer{background:#0a0f1a;color:#cbd5e1;text-align:center;padding:2.5rem 1.5rem}
+footer a{color:#60a5fa;margin:.4rem .7rem;display:inline-block;font-size:.9rem}
+#top{position:fixed;right:1.2rem;bottom:1.2rem;width:42px;height:42px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:900}
+#top.show{opacity:1;pointer-events:auto}
+.rv{opacity:0;transform:translateY(22px);transition:.6s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.g2{grid-template-columns:1fr}#burger{display:block}
+.nl{display:none;position:absolute;top:62px;left:0;right:0;background:#0a0f1a;flex-direction:column;padding:1rem}.nl.open{display:flex}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<div id="bar"></div>
+<nav><div class="ni"><a href="#hero" class="brand">Home</a>
+<ul class="nl" id="nl"></ul>
+<div style="display:flex;gap:.5rem"><button id="theme" aria-label="Toggle theme">🌙</button><button id="burger" aria-label="Menu">☰</button></div></div></nav>
 
-    <!-- ═══════════════ NAVIGATION ═══════════════ -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-inner">
-            <a href="#hero" class="nav-brand">Home</a>
-            <button class="nav-hamburger" id="navToggle" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact" class="nav-cta">Contact</a></li>            
-            </ul>
-        </div>
-    </nav>
+<header class="hero" id="hero">
+<img class="av" src="https://github.com/INCREDIBLE-AURNOB/portfolio/blob/main/Image.jpeg?raw=true" alt="Al Rafi Aurnob">
+<h1>Al Rafi Aurnob</h1>
+<p class="role" id="role"></p>
+<div class="badge"><i></i> Now: AI Automation Engineer @ Metal Plus (Grameenphone)</div>
+<p style="color:#94a3b8;font-size:.9rem;margin-bottom:1.2rem">📍 Kuril, Vatara, Dhaka, Bangladesh</p>
+<div class="hl" id="hl"></div>
+<div class="stats" id="stats"></div>
+</header>
 
-    <!-- ═══════════════ HERO ═══════════════ -->
-    <header class="hero" id="hero">
-        <div class="hero-content">
-            <img src="https://github.com/INCREDIBLE-AURNOB/portfolio/blob/main/Image.jpeg?raw=true"
-            alt="Al Rafi Aurnob" class="hero-avatar" loading="lazy">
-            <h1>Al Rafi Aurnob</h1>
-            <p class="hero-title">AI/ML Engineer &amp; Researcher</p>
-            <p class="hero-location">📍 Kuril, Vatara, Dhaka, Bangladesh</p>
-            <div class="hero-links">
-                <a href="https://github.com/INCREDIBLE-AURNOB" target="_blank" rel="noopener" class="hl-primary">🔗 GitHub</a>
-                <a href="https://www.linkedin.com/in/al-rafi-aurnob-81439b1a4/" target="_blank" rel="noopener">💼 LinkedIn</a>
-                <a href="https://scholar.google.com/citations?user=xB1JcWkAAAAJ&hl=en&authuser=2" target="_blank" rel="noopener">📚 Google Scholar</a>
-                <a href="https://www.researchgate.net/profile/Al-Aurnob" target="_blank" rel="noopener">🔬 ResearchGate</a>
-                <a href="mailto:inc.aurnob@gmail.com">✉️ inc.aurnob@gmail.com</a>
-                <!-- ADD THE CV BUTTON HERE -->
-                <a href="https://drive.google.com/file/d/1eYFnpHKiUf51J3ISh9lLd2zYNPrss2S7/view?usp=sharing" target="_blank" rel="noopener" class="hl-primary" style="background:var(--teal-500);border-color:var(--teal-500);">📄 View CV</a>
-            </div>
-        </div>
-    </header>
+<section id="about"><h2>About Me</h2><div class="g2">
+<div class="card rv"><h3>📋 Professional Summary</h3><p>AI/ML Engineer and researcher spanning deep learning, explainable and privacy-preserving AI, and full-stack automation. I build data pipelines, predictive models and production workflow platforms in <b>Python</b> and <b>TypeScript</b>, and have authored research in federated learning, medical imaging and XAI. Currently delivering governance and compliance automation for <b>Grameenphone</b> while continuing research in causal and trustworthy AI.</p></div>
+<div class="card rv"><h3>🔍 Research Interests</h3><ul id="ri"></ul></div></div></section>
 
-    <!-- ═══════════════ ABOUT ═══════════════ -->
-    <section class="section" id="about">
-        <div class="section-header">
-            <h2>About Me</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="about-grid">
-            <div class="about-card">
-                <h3>📋 Professional Summary</h3>
-                <p>
-                    Motivated <strong>AI/ML Engineer</strong> with hands-on experience in deep learning,
-                    Generative AI, and real-world AI system development. Proficient in Python, PyTorch,
-                    TensorFlow, and Scikit-Learn, with applied exposure to LLM-based applications,
-                    RAG pipelines, vector embeddings, and NLP. Published researcher with 10+ peer-reviewed
-                    articles across Q1 journals and international conferences. Eager to contribute to
-                    AI &amp; Innovation teams and build impactful intelligent solutions.
-                </p>
-            </div>
-            <div class="about-card">
-                <h3>🔍 Research Interests</h3>
-                <ul>
-                    <li>Deep Learning &amp; Computer Vision</li>
-                    <li>Federated Learning &amp; Privacy-Preserving AI</li>
-                    <li>Generative AI (GANs, Diffusion Models, LLMs)</li>
-                    <li>Explainable AI (XAI) — Grad-CAM, SHAP</li>
-                    <li>Multimodal &amp; Hybrid Architectures</li>
-                    <li>Medical Image Analysis &amp; Clinical AI</li>
-                </ul>
-                <div class="interest-tags">
-                    <span class="interest-tag">PyTorch</span>
-                    <span class="interest-tag">TensorFlow</span>
-                    <span class="interest-tag">LangChain</span>
-                    <span class="interest-tag">RAG</span>
-                    <span class="interest-tag">Vector Embeddings</span>
-                    <span class="interest-tag">Federated Learning</span>
-                    <span class="interest-tag">XAI</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="alt" id="experience"><div class="w"><h2>Professional Experience</h2>
+<p class="hint" style="text-align:center;margin-bottom:1rem">Click a card to expand / collapse</p>
+<div class="tl" id="exp"></div></div></section>
 
-    <!-- ═══════════════ EXPERIENCE ═══════════════ -->
-    <section class="section section-alt" id="experience">
-        <div class="section-header">
-            <h2>Professional Experience</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="timeline">
+<section id="publications"><h2>Research Publications</h2>
+<div class="bar" id="pt"></div><div id="pl"></div></section>
 
-            <!-- AMIR Lab -->
-            <div class="timeline-item">
-                <div class="timeline-card">
-                    <div class="tc-header">
-                        <div>
-                            <h3>Research Data Analyst / Research Assistant</h3>
-                            <p class="tc-org">Advanced Machine Intelligence Research Lab (AMIR Lab)</p>
-                        </div>
-                        <span class="tc-date">Sep 2024 – Present</span>
-                    </div>
-                    <p class="tc-location">📍 Dhaka, Bangladesh</p>
-                    <ul>
-                        <li>Designed privacy-preserving <strong>federated learning</strong> frameworks with homomorphic encryption for Parkinson's diagnosis &amp; kidney imaging (IEEE Access, ICONIP 2024).</li>
-                        <li>Developed explainable deep learning pipelines integrating <strong>Grad-CAM &amp; SHAP</strong> for clinical interpretability in diabetes diagnosis, blood cell classification &amp; cancer detection.</li>
-                        <li>Engineered multimodal &amp; hybrid architectures (<strong>CNN-Transformer, FedFusionNet</strong>) for oral cancer recurrence &amp; ovarian cancer classification — published in Information Fusion (IF: 15.5).</li>
-                        <li>Investigated <strong>generative AI</strong> (diffusion models, GANs) for data augmentation &amp; fire detection; applied transfer learning (EfficientNet, BiT) to dermatological image classification.</li>
-                        <li>Contributed to <strong>10+ peer-reviewed publications</strong> across Q1 journals &amp; indexed conferences.</li>
-                        <li>Built biomedical data pipelines (PyTorch, Pandas, NumPy) reducing preprocessing time by <strong>45%</strong>.</li>
-                    </ul>
-                </div>
-            </div>
+<section class="alt" id="projects"><div class="w"><h2>Key Projects</h2>
+<div class="bar" id="pf"></div><div class="grid" id="pg"></div></div></section>
 
-            <!-- ACI Motors -->
-            <div class="timeline-item">
-                <div class="timeline-card">
-                    <div class="tc-header">
-                        <div>
-                            <h3>Data Analyst / Data Scientist Intern</h3>
-                            <p class="tc-org">ACI Motors Ltd</p>
-                        </div>
-                        <span class="tc-date">Feb 2024 – Jul 2024</span>
-                    </div>
-                    <p class="tc-location">📍 Dhaka, Bangladesh</p>
-                    <ul>
-                        <li>Cleaned &amp; analyzed crop yield, harvester GPS &amp; credit transaction datasets using <strong>Python &amp; SQL</strong>, reducing reporting turnaround by <strong>40%</strong>.</li>
-                        <li>Built interactive <strong>Power BI &amp; Looker Studio</strong> KPI dashboards for 3+ operational teams, cutting manual report generation by <strong>50%</strong>.</li>
-                        <li>Designed a credit movement tracker in Python to flag transaction anomalies, improving financial data accuracy by <strong>35%</strong>.</li>
-                        <li>Implemented <strong>collaborative filtering</strong> recommendation system boosting product recommendation relevance by <strong>38%</strong>.</li>
-                        <li>Conducted geospatial analysis on harvester movement data, delivering insights that improved route optimization by <strong>20%</strong>.</li>
-                    </ul>
-                </div>
-            </div>
+<section id="skills"><h2>Core Skills & Technologies</h2><div class="grid" id="sk"></div></section>
 
-            <!-- AIRIL -->
-            <div class="timeline-item">
-                <div class="timeline-card">
-                    <div class="tc-header">
-                        <div>
-                            <h3>Assistant Investigator</h3>
-                            <p class="tc-org">Artificial Intelligence Research &amp; Innovation Lab (AIRIL)</p>
-                        </div>
-                        <span class="tc-date">Nov 2023 – Present</span>
-                    </div>
-                    <p class="tc-location">📍 Dhaka, Bangladesh</p>
-                    <ul>
-                        <li>Conducting advanced research in deep learning, federated learning &amp; generative adversarial networks (GANs).</li>
-                    </ul>
-                </div>
-            </div>
+<section class="alt" id="education"><div class="w"><h2>Education</h2><div id="ed"></div>
+<div class="card rv" style="text-align:center;background:#fffdf5;border-color:#fde68a;margin-top:2rem"><div style="font-size:1.8rem">🏅</div>
+<p style="color:#334155">Research grant from <b>King Saud University</b>, Riyadh — Grant No. <b style="color:#b45309">RSPD2024R1027</b></p>
+<p style="font-size:.85rem;color:#475569">“Secure Federated Learning for Parkinson’s Disease: Non-IID Data Partitioning and Homomorphic Encryption Strategies” — 2024</p></div></div></section>
 
-            <!-- Learnify -->
-            <div class="timeline-item">
-                <div class="timeline-card">
-                    <div class="tc-header">
-                        <div>
-                            <h3>Co-Founder</h3>
-                            <p class="tc-org">Learnify Research Lab (LRL)</p>
-                        </div>
-                        <span class="tc-date">Dec 2023 – Present</span>
-                    </div>
-                    <p class="tc-location">📍 Dhaka, Bangladesh</p>
-                    <ul>
-                        <li>Leading research initiatives in deep learning, federated learning &amp; GANs; managing collaborative projects &amp; mentoring team members.</li>
-                    </ul>
-                </div>
-            </div>
+<footer id="contact"><h3 style="color:#fff">Get In Touch</h3><div id="fl"></div>
+<p style="font-size:.8rem;color:#64748b;margin-top:1rem">© <span id="yr"></span> Al Rafi Aurnob. All rights reserved.</p></footer>
+<button id="top" aria-label="Back to top">↑</button>
 
-        </div>
-    </section>
+<script>
+const $=s=>document.querySelector(s),E=(h)=>h;
+const L={gh:"https://github.com/INCREDIBLE-AURNOB",li:"https://www.linkedin.com/in/al-rafi-aurnob-81439b1a4/",gs:"https://scholar.google.com/citations?user=xB1JcWkAAAAJ&hl=en",rg:"https://www.researchgate.net/profile/Al-Aurnob",m:"mailto:aurnob.work@gmail.com",cv:"https://drive.google.com/file/d/1eYFnpHKiUf51J3ISh9lLd2zYNPrss2S7/view?usp=sharing"};
+const roles=["AI/ML Engineer","AI Automation Engineer","Researcher in Trustworthy AI","Federated Learning & XAI"];
+const nav=["about","experience","publications","projects","skills","education"];
+$("#nl").innerHTML=nav.map(n=>`<li><a href="#${n}">${n[0].toUpperCase()+n.slice(1)}</a></li>`).join("")+`<li><a class="cta" href="#contact">Contact</a></li>`;
+$("#hl").innerHTML=[["p",L.gh,"🔗 GitHub"],["",L.li,"💼 LinkedIn"],["",L.gs,"📚 Scholar"],["",L.rg,"🔬 ResearchGate"],["",L.m,"✉️ Email"],["t",L.cv,"📄 View CV"]].map(([c,h,t])=>`<a class="${c}" href="${h}" target="_blank" rel="noopener">${t}</a>`).join("");
+$("#fl").innerHTML=[["✉️ aurnob.work@gmail.com",L.m],["✉️ inc.aurnob@gmail.com","mailto:inc.aurnob@gmail.com"],["GitHub",L.gh],["LinkedIn",L.li],["Scholar",L.gs],["ResearchGate",L.rg]].map(([t,h])=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`).join("");
+$("#yr").textContent=new Date().getFullYear();
+$("#ri").innerHTML=["Deep Learning & Computer Vision","Federated Learning & Privacy-Preserving AI","Causal & Trustworthy AI (MIL, LLM sycophancy)","Generative AI (GANs, Diffusion, LLMs)","Explainable AI — Grad-CAM, SHAP","Medical Image Analysis & Clinical AI"].map(x=>`<li>${x}</li>`).join("");
 
-    <!-- ═══════════════ PUBLICATIONS ═══════════════ -->
-    <section class="section" id="publications">
-        <div class="section-header">
-            <h2>Research Publications</h2>
-            <div class="section-line"></div>
-        </div>
-        <p class="section-subtitle">10+ peer-reviewed articles — Q1 Journals &amp; Indexed International Conferences</p>
+// typing effect
+let ri=0,ci=0,del=false;(function ty(){const w=roles[ri];$("#role").textContent=w.slice(0,ci);
+if(!del&&ci++===w.length){del=true;return setTimeout(ty,1400)}
+if(del&&--ci===0){del=false;ri=(ri+1)%roles.length}setTimeout(ty,del?35:70)})();
 
-        <div class="pub-tabs">
-            <button class="pub-tab active" data-tab="tab-journals">📄 Journals (6)</button>
-            <button class="pub-tab" data-tab="tab-conferences">🎤 Conferences (4)</button>
-            <button class="pub-tab" data-tab="tab-current">🔬 Current Research</button>
-        </div>
+// experience
+const exp=[
+["AI Automation Engineer","Metal Plus Limited — client: Grameenphone (Contractual)","Sep 2026 – Present",1,[
+["Governance Action Point Tracker","TypeScript · React · NestJS · PostgreSQL · Prisma",["Full-stack platform automating action tracking, overdue identification, performance scoring and reporting across teams and partners.","Excel/JSON import ETL with normalization, schema validation, duplicate detection and transactional writes across 26 standardized fields.","Closure-rate, deadline-compliance, overdue-aging and weighted-ranking analytics; automated Excel/JSON exports and PowerPoint reports.","REST APIs with role-based & geographic access control, session auth, audit logging and automated backend/frontend tests."]],
+["HSS Governance — Compliance Scoring & Workflow Platform","TypeScript · Python · NestJS · React · PostgreSQL · Prisma · Docker",["Compliance automation for 6 regional circles and 51 subcenters with automated scoring and hierarchical aggregation.","Converted Excel business logic into a reusable TypeScript rules engine with an Excel-compatible formula evaluator (dependency recalculation, circular-reference detection, traceable calculations).","Configurable Excel ingestion pipelines; PostgreSQL models with configuration versioning and concurrent-edit conflict detection; Python regression tests against Excel-derived results."]]]],
+["Research Assistant","Green University of Bangladesh","Jun 2026 – Sep 2026",0,[["Research topics","",["TopoCausalMIL: Topology-informed, causally deconfounded Multiple Instance Learning for omics-free treatment response prediction.","Calibrated Support: reducing harmful LLM sycophancy without removing useful emotional validation."]]]],
+["Research Data Analyst / Research Assistant","Advanced Machine Intelligence Research Lab (AMIR Lab)","Sep 2024 – Present",1,[["","",["Privacy-preserving federated learning with homomorphic encryption for Parkinson’s diagnosis & kidney imaging (IEEE Access, ICONIP 2024).","Explainable DL pipelines (Grad-CAM & SHAP) for diabetes, blood cell and cancer diagnosis.","Multimodal & hybrid architectures (CNN-Transformer, FedFusionNet) — Information Fusion (IF 15.5).","Generative AI (diffusion, GANs) for augmentation & fire detection; transfer learning (EfficientNet, BiT).","Biomedical data pipelines reducing preprocessing time by 45%."]]]],
+["Data Scientist & Analyst (Intern)","ACI Motors Ltd","Feb 2024 – Jul 2024",0,[["","",["Python & SQL analysis of crop yield, harvester GPS and credit data — reporting turnaround −40%.","Power BI & Looker Studio KPI dashboards for 3+ teams — manual reporting −50%.","Credit movement anomaly tracker (+35% data accuracy); collaborative-filtering recommender (+38% relevance); geospatial route optimization (+20%)."]]]],
+["Assistant Investigator","AIRIL — AI Research & Innovation Lab","Nov 2023 – Present",1,[["","",["Research in deep learning, federated learning & GANs."]]]],
+["Co-Founder","Learnify Research Lab (LRL)","Dec 2023 – Present",1,[["","",["Leading research initiatives, managing collaborative projects and mentoring team members."]]]]];
+$("#exp").innerHTML=exp.map(([t,o,d,c,secs])=>`<div class="ti rv ${c?'cur':''}"><div class="card"><div class="hd"><div><h3>${t}</h3><div class="org">${o}</div></div><span class="dt">${d}</span></div><div class="det">${secs.map(([n,s,b])=>`${n?`<div class="sub">${n}</div>`:''}${s?`<div class="tech">${s}</div>`:''}<ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</div></div></div>`).join("");
+document.querySelectorAll(".ti .hd").forEach(h=>h.onclick=()=>h.closest(".ti").classList.toggle("open"));
+document.querySelector(".ti").classList.add("open");
 
-        <!-- Journals Panel -->
-        <div class="pub-panel active" id="tab-journals">
-            <!-- J3 -->
-            <div class="pub-card">
-                <span class="pub-badge badge-journal">Journal</span>
-                <span class="pub-badge badge-if">IF: 15.5</span>
-                <div class="pub-info">
-                    <p class="pub-title">FedFusionNet: Advancing Oral Cancer Recurrence Prediction through Federated Fusion Modeling</p>
-                    <p class="pub-authors">Al Rafi Aurnob, Sharia Arfin Tanim, Tahmid Enam Shrestha, Durjoy Mistry, M. F. Mridha</p>
-                    <p class="pub-venue">Information Fusion — Published</p>
-                </div>
-                <span class="pub-status status-published">Published</span>
-                <a href="https://doi.org/10.1016/j.inffus.2026.104205" class="pub-link" target="_blank" rel="noopener noreferrer">Link</a>
-            </div>
-            <!-- J6 -->
-            <div class="pub-card">
-                <span class="pub-badge badge-journal">Journal</span>
-                <span class="pub-badge badge-if">IF: 4.9</span>
-                <div class="pub-info">
-                    <p class="pub-title">Explainable Deep Learning for Diabetes Diagnosis with DeepNetX2</p>
-                    <p class="pub-authors">Sharia Arfin Tanim, Al Rafi Aurnob, Tahmid Enam Shrestha, MD Rokon Islam Emon, M.F. Mridha, Md Saef Ullah Miah</p>
-                    <p class="pub-venue">Biomedical Signal Processing and Control — Published, 2024</p>
-                </div>
-                <span class="pub-status status-published">Published</span>
-                <a href="https://www.sciencedirect.com/science/article/abs/pii/S1746809424009601" class="pub-link" target="_blank" rel="noopener noreferrer">Link</a>
-            </div>
-            <!-- J5 -->
-            <div class="pub-card">
-                <span class="pub-badge badge-journal">Journal</span>
-                <span class="pub-badge badge-if">IF: 3.4</span>
-                <div class="pub-info">
-                    <p class="pub-title">Secure Federated Learning for Parkinson's Disease: Non-IID Data Partitioning and Homomorphic Encryption Strategies</p>
-                    <p class="pub-authors">Sharia Arfin Tanim, Al Rafi Aurnob, M. F. Mridha, Mejdl Safran, Sultan Alfarhood, Dunren Che</p>
-                    <p class="pub-venue">IEEE Access — Published, 2024</p>
-                </div>
-                <span class="pub-status status-published">Published</span>
-                <a href="https://ieeexplore.ieee.org/abstract/document/10666687" class="pub-link" target="_blank" rel="noopener noreferrer">Link</a>
-            </div>
-            <!-- J2 -->
-            <div class="pub-card">
-                <span class="pub-badge badge-journal">Journal</span>
-                <div class="pub-info">
-                    <p class="pub-title">A Comprehensive Framework for Forest Fire Detection Using Generative AI and Multimodal Deep Learning</p>
-                    <p class="pub-authors">Al Rafi Aurnob, Sharia Arfin Tanim, Tapu Biswas, M. F. Mridha, Mejdl Safran, Sultan Alfarhood, Dunren Che</p>
-                    <p class="pub-venue">Fire Technology — Published</p>
-                </div>
-                <span class="pub-status status-published">Published</span>
-                <a href="https://link.springer.com/article/10.1007/s10694-026-01881-8" class="pub-link" target="_blank" rel="noopener noreferrer">Link</a>
-            </div>
-            <!-- J4 -->
-            <div class="pub-card">
-                <span class="pub-badge badge-journal">Journal</span>
-                <div class="pub-info">
-                    <p class="pub-title">Enhancing Monkeypox Diagnostics: Exploring the Potential of EfficientNet and Big Transfer</p>
-                    <p class="pub-authors">Sharia Arfin Tanim, Kazi Tanvir, Al Rafi Aurnob, Md. Hasibur Rahman, Tasmia Binte Munir Maisha, Kamruddin Nur</p>
-                    <p class="pub-venue">Journal of Image and Graphics — Published, 2024 (Acceptance: 19%)</p>
-                </div>
-                <span class="pub-status status-published">Published</span>
-                <a href="https://www.researchgate.net/profile/Sharia-Tanim-2/publication/382598617_Enhancing_Monkeypox_Diagnostics_Exploring_the_Potential_of_EfficientNet_and_Big_Transfer/links/66a4ea42c6e41359a84068eb/Enhancing-Monkeypox-Diagnostics-Exploring-the-Potential-of-EfficientNet-and-Big-Transfer.pdf" class="pub-link" target="_blank" rel="noopener noreferrer">Link</a>
-            </div>
-            <!-- J1 -->
-            <div class="pub-card">
-                <span class="pub-badge badge-journal">Journal</span>
-                <div class="pub-info">
-                    <p class="pub-title">Identification of Eye Diseases with Small Fundus Image Datasets Using a New Unsupervised Deep Learning Approach</p>
-                    <p class="pub-authors">Al Rafi Aurnob, Sharia Arfin Tanim, Farook Sattar</p>
-                    <p class="pub-venue">Frontiers in Signal Processing — Conditionally Accepted (under minor review)</p>
-                </div>
-                <span class="pub-status status-review">Under Review</span>
-                <a href="#" class="pub-link">Link</a>
-            </div>
-        </div>
+// publications [type,title,authors,venue,IF,url]
+const pubs=[
+["j","FedFusionNet: Advancing Oral Cancer Recurrence Prediction through Federated Fusion Modeling","Aurnob, Tanim, Shrestha, Mistry, Mridha","Information Fusion","15.5","https://doi.org/10.1016/j.inffus.2026.104205"],
+["j","Explainable Deep Learning for Diabetes Diagnosis with DeepNetX2","Tanim, Aurnob, Shrestha, Emon, Mridha, Miah","Biomedical Signal Processing and Control, 2024","4.9","https://www.sciencedirect.com/science/article/abs/pii/S1746809424009601"],
+["j","Secure Federated Learning for Parkinson’s Disease: Non-IID Data Partitioning and Homomorphic Encryption Strategies","Tanim, Aurnob, Mridha, Safran, Alfarhood, Che","IEEE Access, 2024","3.4","https://ieeexplore.ieee.org/abstract/document/10666687"],
+["j","A Comprehensive Framework for Forest Fire Detection Using Generative AI and Multimodal Deep Learning","Aurnob, Tanim, Biswas, Mridha, Safran, Alfarhood, Che","Fire Technology","","https://link.springer.com/article/10.1007/s10694-026-01881-8"],
+["j","Enhancing Monkeypox Diagnostics: Exploring the Potential of EfficientNet and Big Transfer","Tanim, Tanvir, Aurnob, Rahman, Maisha, Nur","Journal of Image and Graphics, 2024 (19% acceptance)","","https://www.researchgate.net/profile/Sharia-Tanim-2/publication/382598617_Enhancing_Monkeypox_Diagnostics_Exploring_the_Potential_of_EfficientNet_and_Big_Transfer/links/66a4ea42c6e41359a84068eb/Enhancing-Monkeypox-Diagnostics-Exploring-the-Potential-of-EfficientNet-and-Big-Transfer.pdf"],
+["r","Identification of Eye Diseases with Small Fundus Image Datasets Using a New Unsupervised Deep Learning Approach","Aurnob, Tanim, Sattar","Frontiers in Signal Processing — conditionally accepted","",""],
+["c","Explainable Federated Stacking Models with Encrypted Gradients for Secure Kidney Medical Imaging Diagnosis","Tanim, Aurnob, Islam, Miah, Rahman, Mahmud","31st ICONIP, 2024","","https://link.springer.com/chapter/10.1007/978-981-96-6576-1_8"],
+["c","FusedMAC Framework Analysis for Enhanced Animal Condition Monitoring","Aurnob, Tanim, Mohajan, Nur","13th ICECE","","https://ieeexplore.ieee.org/abstract/document/11013440"],
+["c","Enhancing Blood Cell Classification by Applying Big Transfer and XAI","Tanim, Aurnob, Shrestha, Alam, Nur","5th DOSCI, 2024 (20% acceptance)","","https://link.springer.com/chapter/10.1007/978-981-97-6318-4_14"],
+["c","DeepResVit: A Hybrid Deep Learning Approach for Ovarian Cancer Classification with XAI","Aurnob, Shrestha, Huda, Tamim, Arman, Ali","ICICT 2024","","https://ieeexplore.ieee.org/abstract/document/10839719"],
+["p","Image-to-Image Decentralized Ovarian Cancer Classification Using Graph Attention Network","","Ongoing research","",""],
+["p","Federated Learning-Driven Ovarian Cancer Classification Using Diffusion Models","","Ongoing research","",""],
+["p","TopoCausalMIL: Topology-Informed, Causally Deconfounded MIL for Omics-Free Treatment Response Prediction","","Ongoing research — Green University","",""],
+["p","Calibrated Support: Reducing Harmful LLM Sycophancy Without Removing Useful Emotional Validation","","Ongoing research — Green University","",""]];
+const tabs={all:"All",j:"Journals",c:"Conferences",p:"In Progress"};let tab="all";
+const bt={j:["bj","Journal"],r:["br","Under review"],c:["bc","Conference"],p:["bc","In progress"]};
+function rp(){const q=$("#q")?$("#q").value.toLowerCase():"";
+$("#pl").innerHTML=pubs.filter(p=>(tab==="all"||p[0]===tab||(tab==="j"&&p[0]==="r"))&&(p[1]+p[2]+p[3]).toLowerCase().includes(q)).map(p=>`<div class="card pub rv in"><span class="b ${bt[p[0]][0]}">${bt[p[0]][1]}</span>${p[4]?`<span class="b bi">IF ${p[4]}</span>`:""}<div class="i"><b>${p[1]}</b>${p[2]?`<small>${p[2]}</small>`:""}<small><i>${p[3]}</i></small></div>${p[5]?`<a class="lk" href="${p[5]}" target="_blank" rel="noopener noreferrer">View →</a>`:""}</div>`).join("")||"<p style='text-align:center'>No matches.</p>"}
+$("#pt").innerHTML=Object.entries(tabs).map(([k,v])=>`<button class="chip ${k===tab?'on':''}" data-k="${k}">${v}</button>`).join("")+`<input id="q" placeholder="🔎 Search papers…">`;
+$("#pt").onclick=e=>{const k=e.target.dataset.k;if(k){tab=k;document.querySelectorAll("#pt .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k));rp()}};
+$("#q").oninput=rp;rp();
 
-        <!-- Conferences Panel -->
-        <div class="pub-panel" id="tab-conferences">
-            <div class="pub-card">
-                <span class="pub-badge badge-conf">Conference</span>
-                <div class="pub-info">
-                    <p class="pub-title">Explainable Federated Stacking Models with Encrypted Gradients for Secure Kidney Medical Imaging Diagnosis</p>
-                    <p class="pub-authors">Sharia Arfin Tanim, Al Rafi Aurnob, MD Rokon Islam, Md Saef Ullah Miah, M. Mostafizur Rahman, Mufti Mahmud</p>
-                    <p class="pub-venue">31st ICONIP — Published, 2024</p>
-                </div>
-                <span class="pub-status status-published">Published</span>
-                <a href="https://link.springer.com/chapter/10.1007/978-981-96-6576-1_8" class="pub-link" target="_blank" rel="noopener noreferrer">Link</a>
-            </div>
-            <div class="pub-card">
-                <span class="pub-badge badge-conf">Conference</span>
-                <div class="pub-info">
-                    <p class="pub-title">FusedMAC Framework Analysis for Enhanced Animal Condition Monitoring</p>
-                    <p class="pub-authors">Al Rafi Aurnob, Sharia Arfin Tanim, Tonmoy Mohajan, Kamruddin Nur</p>
-                    <p class="pub-venue">13th ICECE — Published</p>
-                </div>
-                <span class="pub-status status-published">Published</span>
-                <a href="https://ieeexplore.ieee.org/abstract/document/11013440" class="pub-link" target="_blank" rel="noopener noreferrer">Link</a>
-            </div>
-            <div class="pub-card">
-                <span class="pub-badge badge-conf">Conference</span>
-                <div class="pub-info">
-                    <p class="pub-title">Enhancing Blood Cell Classification by Applying Big Transfer and XAI</p>
-                    <p class="pub-authors">Sharia Arfin Tanim, Al Rafi Aurnob, Tahmid Enam Shrestha, Tamimul Alam, Kamruddin Nur</p>
-                    <p class="pub-venue">5th DOSCI — Published, 2024 (Acceptance: 20%)</p>
-                </div>
-                <span class="pub-status status-published">Published</span>
-                <a href="https://link.springer.com/chapter/10.1007/978-981-97-6318-4_14" class="pub-link" target="_blank" rel="noopener noreferrer">Link</a>
-            </div>
-            <div class="pub-card">
-                <span class="pub-badge badge-conf">Conference</span>
-                <div class="pub-info">
-                    <p class="pub-title">DeepResVit: A Hybrid Deep Learning Approach for Ovarian Cancer Classification with XAI</p>
-                    <p class="pub-authors">Al Rafi Aurnob, Tahmid Enam Shrestha, Md Sadi Al Huda, Shaif Ahamed Tamim, Ridwan Ahmed Arman, Md. Asraf Ali</p>
-                    <p class="pub-venue">ICICT 2024 — Published</p>
-                </div>
-                <span class="pub-status status-published">Published</span>
-                <a href="https://ieeexplore.ieee.org/abstract/document/10839719" class="pub-link" target="_blank" rel="noopener noreferrer">Link</a>
-            </div>
-        </div>
+// projects [cat,title,tech,desc,highlight]
+const pr=[
+["Full-Stack","Governance Action Point Tracker","TypeScript · React · NestJS · Prisma","Automated action tracking, overdue detection, scoring and PowerPoint/Excel reporting for Grameenphone governance reviews.","🏢 Production — Grameenphone"],
+["Full-Stack","HSS Compliance Scoring Platform","TypeScript · Python · PostgreSQL · Docker","Excel-compatible formula engine and scoring platform covering 6 circles and 51 subcenters.","🏢 Production — Grameenphone"],
+["AI / Research","DeepResVit: Ovarian Cancer Classification","PyTorch · ResNet152 · ViT · Grad-CAM++","Hybrid CNN-ViT on histopathology images — 98.65% test accuracy with Grad-CAM++ explainability.","🏆 Published at ICICT 2024"],
+["AI / Research","Federated Learning for Parkinson’s","OpenFL · Flower · CKKS HE","Secure FL pipeline with CKKS encryption; Non-IID robustness +28%.","🏆 Published in IEEE Access"],
+["AI / Research","AI Policy Chatbot (RAG / LLM)","Python · LangChain · ChromaDB · OpenAI","RAG over 50+ policy PDFs, ~92% retrieval relevance, sub-second search across 10,000+ sections, lookup time −70%.",""],
+["AI / Research","AI-Powered Sales CRM","Python · Scikit-Learn · REST API","Lead scoring & persona pipeline: qualified-lead accuracy +38%, manual follow-ups −65%, response time −45%.",""],
+["Data","Credit Card Fraud Detection","Python · SMOTE · Scikit-Learn · SQL","SMOTE on skewed data, ~99.9% detection accuracy, false positives −60%, recall +22% via engineered features.",""],
+["Data","Market Basket & Customer Segmentation","Python · mlxtend · K-Means","Apriori cross-sell rules (lift >1.5) and K-Means segments: promo revenue insights +25%, conversion +18%.",""]];
+let pc="All";const cats=["All",...new Set(pr.map(p=>p[0]))];
+$("#pf").innerHTML=cats.map(c=>`<button class="chip ${c===pc?'on':''}" data-c="${c}">${c}</button>`).join("");
+function rj(){$("#pg").innerHTML=pr.filter(p=>pc==="All"||p[0]===pc).map(p=>`<div class="card"><h3>${p[1]}</h3><div class="tech">${p[2]}</div><p>${p[3]}</p>${p[4]?`<div class="hi">${p[4]}</div>`:""}</div>`).join("")}
+$("#pf").onclick=e=>{if(e.target.dataset.c){pc=e.target.dataset.c;document.querySelectorAll("#pf .chip").forEach(c=>c.classList.toggle("on",c.dataset.c===pc));rj()}};rj();
 
-        <!-- Current Research Panel -->
-        <div class="pub-panel" id="tab-current">
-            <div class="pub-card">
-                <span class="pub-badge badge-conf">In Progress</span>
-                <div class="pub-info">
-                    <p class="pub-title">Image-to-Image Decentralized Ovarian Cancer Classification Using Graph Attention Network</p>
-                    <p class="pub-venue">Ongoing Research</p>
-                </div>
-            </div>
-            <div class="pub-card">
-                <span class="pub-badge badge-conf">In Progress</span>
-                <div class="pub-info">
-                    <p class="pub-title">Federated Learning-Driven Ovarian Cancer Classification Using Diffusion Models: A Novel Approach for Privacy-Preserving Medical Image Analysis</p>
-                    <p class="pub-venue">Ongoing Research</p>
-                </div>
-            </div>
-        </div>
-    </section>
+const sk={"💻 Programming":["Python","TypeScript","R","SQL","MySQL","PostgreSQL","Amazon Redshift","SAP"],"🧠 ML & Deep Learning":["PyTorch","TensorFlow","Keras","Scikit-Learn","Generative AI","LLMs","RAG","Vector Embeddings"],"🌐 Full-Stack & Automation":["React","NestJS","Prisma","REST APIs","RBAC","Excel/PowerPoint Automation","Automated Testing"],"📊 Data & Visualization":["Pandas","NumPy","Power BI","Looker Studio","Tableau","Matplotlib","Seaborn","Advanced Excel (VBA)"],"🔧 Tools":["Git","Docker","Jira","Kaggle","Hugging Face","LangChain","ChromaDB","OpenAI API"],"🔬 Research":["Federated Learning","Computer Vision","XAI (Grad-CAM, SHAP)","Homomorphic Encryption","GANs","Diffusion Models","Causal ML","Multiple Instance Learning"]};
+$("#sk").innerHTML=Object.entries(sk).map(([k,v])=>`<div class="card rv"><h3>${k}</h3>${v.map(t=>`<span class="tag">${t}</span>`).join("")}</div>`).join("");
+$("#ed").innerHTML=[["American International University – Bangladesh (AIUB)","B.Sc. in CSE · Major: Information Systems · Jan 2020 – Apr 2025","Courses: Machine Learning, Computer Vision, Data Mining, Probability & Statistics, Advanced DBMS, DSA","CGPA 3.59 / 4.0"],["Cantonment Public School and College, Rangpur","HSC — Science · 2017 – 2019","","GPA 5.0 / 5.0"],["Birganj Pilot Government High School, Dinajpur","SSC — Science · 2017","","GPA 5.0 / 5.0"]].map(e=>`<div class="card edu rv"><div><h3>${e[0]}</h3><p>${e[1]}</p>${e[2]?`<p style="font-size:.82rem">${e[2]}</p>`:""}</div><span class="gpa">${e[3]}</span></div>`).join("");
 
-    <!-- ═══════════════ KEY PROJECTS ═══════════════ -->
-    <section class="section section-alt" id="projects">
-        <div class="section-header">
-            <h2>Key Projects</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h4>DeepResVit: Ovarian Cancer Classification</h4>
-                <p class="proj-tech">PyTorch · ResNet152 · ViT · Grad-CAM++</p>
-                <p>Hybrid deep learning combining ResNet152 &amp; Vision Transformer on histopathology images — <strong>98.65% test accuracy</strong>. Integrated Grad-CAM++ heatmaps for clinical interpretability, increasing clinician trust by 30%.</p>
-                <p class="proj-highlight">🏆 Published at ICICT 2024</p>
-            </div>
-            <div class="project-card">
-                <h4>AI Policy Chatbot (RAG / LLM)</h4>
-                <p class="proj-tech">Python · LangChain · ChromaDB · OpenAI API · NLP</p>
-                <p>Generative AI chatbot with RAG architecture over 50+ policy PDFs. ChromaDB vector embeddings achieved <strong>~92% retrieval relevance</strong>, reducing document lookup time by 70%. Sub-second semantic search across 10,000+ sections.</p>
-            </div>
-            <div class="project-card">
-                <h4>AI-Powered Sales CRM</h4>
-                <p class="proj-tech">Python · Scikit-Learn · REST API · Automation</p>
-                <p>Automated lead scoring &amp; persona generation pipeline improving qualified-lead identification by <strong>38%</strong>. REST API endpoints for real-time lead ranking, reducing sales response time by 45%.</p>
-            </div>
-            <div class="project-card">
-                <h4>Credit Card Fraud Detection</h4>
-                <p class="proj-tech">Python · SMOTE · Scikit-Learn · SQL</p>
-                <p>Applied SMOTE on skewed transactional data achieving <strong>~99.9% detection accuracy</strong>. Engineered transaction-level features increasing model recall by 22% on unseen fraud cases.</p>
-            </div>
-            <div class="project-card">
-                <h4>Market Basket Analysis &amp; Customer Segmentation</h4>
-                <p class="proj-tech">Python · mlxtend · K-Means · Excel</p>
-                <p>Apriori algorithm for association rule mining — identified cross-sell pairs driving <strong>25% increase in promotional revenue</strong>. K-Means clustering for targeted campaigns improving conversion rates by 18%.</p>
-            </div>
-            <div class="project-card">
-                <h4>Federated Learning for Parkinson's Classification</h4>
-                <p class="proj-tech">OpenFL · Flower · CKKS Homomorphic Encryption</p>
-                <p>Secure FL pipeline with CKKS encryption; improved Non-IID data robustness by <strong>28%</strong>. Published in IEEE Access (IF: 3.4).</p>
-                <p class="proj-highlight">🏆 Published in IEEE Access</p>
-            </div>
-        </div>
-    </section>
+// stats counters
+const st=[[10,"+","Publications"],[6,"","Journal papers"],[51,"","Subcenters served"],[98.65,"%","Best model accuracy"]];
+$("#stats").innerHTML=st.map(s=>`<div><b data-t="${s[0]}" data-s="${s[1]}">0</b><span>${s[2]}</span></div>`).join("");
+function count(el){const t=+el.dataset.t,d=t%1?2:0;let s=null;(function f(ts){s=s||ts;const p=Math.min((ts-s)/1400,1);el.textContent=(t*p).toFixed(d)+el.dataset.s;if(p<1)requestAnimationFrame(f)})(performance.now())}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);so.unobserve(e.target)}}));
+document.querySelectorAll("[data-t]").forEach(x=>so.observe(x));
 
-    <!-- ═══════════════ SKILLS ═══════════════ -->
-    <section class="section" id="skills">
-        <div class="section-header">
-            <h2>Core Skills &amp; Technologies</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h4>💻 Programming &amp; Scripting</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Python</span><span class="skill-tag">R</span><span class="skill-tag">SQL</span>
-                    <span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>🧠 ML &amp; Deep Learning</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Keras</span>
-                    <span class="skill-tag">Scikit-Learn</span><span class="skill-tag">Generative AI</span><span class="skill-tag">LLMs</span>
-                    <span class="skill-tag">RAG Pipelines</span><span class="skill-tag">Vector Embeddings</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>📊 Data Analysis &amp; Visualization</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span><span class="skill-tag">SQL</span>
-                    <span class="skill-tag">Power BI</span><span class="skill-tag">Looker Studio</span><span class="skill-tag">Tableau</span>
-                    <span class="skill-tag">Matplotlib</span><span class="skill-tag">Seaborn</span><span class="skill-tag">Advanced Excel</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>🔧 Tools &amp; Platforms</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Git</span><span class="skill-tag">Docker</span><span class="skill-tag">REST APIs</span>
-                    <span class="skill-tag">Jupyter</span><span class="skill-tag">Google Colab</span><span class="skill-tag">Kaggle</span>
-                    <span class="skill-tag">OpenAI API</span><span class="skill-tag">Hugging Face</span><span class="skill-tag">LangChain</span>
-                    <span class="skill-tag">ChromaDB</span><span class="skill-tag">Jira</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>🔬 Research &amp; Specialized</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Federated Learning</span><span class="skill-tag">Computer Vision</span>
-                    <span class="skill-tag">XAI (Grad-CAM, SHAP)</span><span class="skill-tag">Homomorphic Encryption</span>
-                    <span class="skill-tag">GANs</span><span class="skill-tag">Diffusion Models</span>
-                    <span class="skill-tag">Transfer Learning</span><span class="skill-tag">Prompt Engineering</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h4>🤝 Soft Skills</h4>
-                <div class="skill-tags">
-                    <span class="skill-tag">Data Storytelling</span><span class="skill-tag">Stakeholder Reporting</span>
-                    <span class="skill-tag">Cross-functional Collaboration</span><span class="skill-tag">Research Writing</span>
-                    <span class="skill-tag">Problem-Solving</span><span class="skill-tag">Adaptability</span>
-                </div>
-            </div>
-        </div>
-    </section>
+// theme
+const root=document.documentElement;let th="light";
+try{th=localStorage.getItem("th")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}
+function setTh(t){th=t;root.dataset.theme=t;$("#theme").textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("th",t)}catch(e){}}
+setTh(th);$("#theme").onclick=()=>setTh(th==="dark"?"light":"dark");
+$("#burger").onclick=()=>$("#nl").classList.toggle("open");
+$("#nl").onclick=()=>$("#nl").classList.remove("open");
+$("#top").onclick=()=>scrollTo({top:0});
 
-    <!-- ═══════════════ EDUCATION ═══════════════ -->
-    <section class="section section-alt" id="education">
-        <div class="section-header">
-            <h2>Education</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="edu-card">
-            <div>
-                <h3>American International University – Bangladesh (AIUB)</h3>
-                <p class="edu-detail">B.Sc. in Computer Science &amp; Engineering · Major: Information Systems</p>
-                <p class="edu-detail">Jan 2020 – Apr 2025 · Dhaka, Bangladesh</p>
-                <p class="edu-detail" style="margin-top:0.3rem;font-size:0.85rem;color:var(--slate-500);">
-                    Relevant Courses: Machine Learning, Computer Vision &amp; Pattern Recognition, Data Mining, Probability &amp; Statistics, Advanced DBMS, Data Structures &amp; Algorithms
-                </p>
-            </div>
-            <span class="edu-cgpa">CGPA: 3.59 / 4.0</span>
-        </div>
-        <div class="edu-card">
-        <div>
-            <h3>Cantonment Public School and College, Rangpur</h3>
-            <p class="edu-detail">Higher Secondary Certificate (HSC) — Science</p>
-            <p class="edu-detail">2017 – 2019 · Rangpur, Bangladesh</p>
-        </div>
-        <span class="edu-cgpa">GPA: 5.0 / 5.0</span>
-    </div>
-        <div class="edu-card">
-        <div>
-            <h3>Birganj Pilot Government High School, Dinajpur</h3>
-            <p class="edu-detail">Secondary School Certificate (SSC) — Science</p>
-            <p class="edu-detail">2017 · Dinajpur, Bangladesh</p>
-        </div>
-        <span class="edu-cgpa">GPA: 5.0 / 5.0</span>
-    </div>
-        
-    </section>
-
-    <!-- ═══════════════ AWARDS ═══════════════ -->
-    <section class="section" id="awards">
-        <div class="section-header">
-            <h2>Awards &amp; Funding</h2>
-            <div class="section-line"></div>
-        </div>
-        <div class="award-card">
-            <div class="award-icon">🏅</div>
-            <p>Research grant from <strong>King Saud University</strong>, Riyadh, Saudi Arabia</p>
-            <p class="award-grant">Grant Number: RSPD2024R1027</p>
-            <p style="font-size:0.85rem;">Project: "Secure Federated Learning for Parkinson's Disease: Non-IID Data Partitioning and Homomorphic Encryption Strategies" — 2024</p>
-        </div>
-    </section>
-
-    <!-- ═══════════════ CONTACT / FOOTER ═══════════════ -->
-    <footer class="footer" id="contact">
-        <h3 style="color:#fff;margin-bottom:0.75rem;letter-spacing:-0.4px;">Get In Touch</h3>
-        <div class="footer-links">
-            <a href="mailto:inc.aurnob@gmail.com">✉️ inc.aurnob@gmail.com</a>
-            <a href="mailto:aurnb.work@gmail.com">✉️ aurnb.work@gmail.com</a>
-            <!-- <a href="tel:+8801860064885">📞 +880 1860-064885</a> -->
-            <a href="https://github.com/INCREDIBLE-AURNOB" target="_blank" rel="noopener">🔗 GitHub</a>
-            <a href="https://www.linkedin.com/in/al-rafi-aurnob-81439b1a4/" target="_blank" rel="noopener">💼 LinkedIn</a>
-            <a href="https://scholar.google.com/citations?user=xB1JcWkAAAAJ&hl=en&authuser=2" target="_blank" rel="noopener">📚 Scholar</a>
-            <a href="https://www.researchgate.net/profile/Al-Aurnob" target="_blank" rel="noopener">🔬 ResearchGate</a>
-        </div>
-        <p>© 2025 Al Rafi Aurnob. Built with dedication. All rights reserved.</p>
-    </footer>
-
-    <!-- ═══════════════ SCRIPTS ═══════════════ -->
-    <script>
-        // ── Mobile Nav Toggle ──────────────────
-        const navToggle = document.getElementById('navToggle');
-        const navLinks = document.getElementById('navLinks');
-        navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-        });
-        // Close nav on link click (mobile)
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-            });
-        });
-
-        // ── Publication Tabs ───────────────────
-        const tabButtons = document.querySelectorAll('.pub-tab');
-        const tabPanels = document.querySelectorAll('.pub-panel');
-        tabButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const targetId = btn.getAttribute('data-tab');
-                // Deactivate all
-                tabButtons.forEach(b => b.classList.remove('active'));
-                tabPanels.forEach(p => p.classList.remove('active'));
-                // Activate
-                btn.classList.add('active');
-                const targetPanel = document.getElementById(targetId);
-                if (targetPanel) targetPanel.classList.add('active');
-            });
-        });
-
-        // ── Navbar shadow on scroll ────────────
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.35)';
-            } else {
-                navbar.style.boxShadow = 'none';
-            }
-        });
-    </script>
+// scroll: progress, back-to-top, active link
+const links=[...document.querySelectorAll("#nl a")];
+addEventListener("scroll",()=>{const h=document.documentElement,p=scrollY/(h.scrollHeight-innerHeight);$("#bar").style.width=p*100+"%";$("#top").classList.toggle("show",scrollY>600);
+let cur="";nav.forEach(n=>{const s=document.getElementById(n);if(s.getBoundingClientRect().top<140)cur=n});
+links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
+</script>
 </body>
 </html>
