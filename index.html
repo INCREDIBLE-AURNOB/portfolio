@@ -81,18 +81,192 @@ footer a{color:#60a5fa;margin:.4rem .7rem;display:inline-block;font-size:.9rem}
 @media(max-width:900px){.g2{grid-template-columns:1fr}#burger{display:block}
 .nl{display:none;position:absolute;top:62px;left:0;right:0;background:#0a0f1a;flex-direction:column;padding:1rem}.nl.open{display:flex}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-.views{display:inline-flex;gap:.4rem;align-items:center;font-size:.8rem;color:#cbd5e1;margin-left:.5rem}
 #toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%) translateY(30px);background:#111827;color:#fff;padding:.6rem 1.2rem;border-radius:22px;font-size:.85rem;opacity:0;transition:.3s;z-index:3000;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(-50%)}
 .cf{max-width:480px;margin:1.2rem auto;display:grid;gap:.6rem;text-align:left}
 .cf input,.cf textarea{width:100%;padding:.65rem .9rem;border-radius:10px;border:1px solid #25324a;background:#131c2e;color:#e2e8f0;font:.88rem Inter}
 .cf button{padding:.7rem;border:0;border-radius:10px;background:#2563eb;color:#fff;font:600 .9rem Inter;cursor:pointer}
 .cf button:hover{background:#3b82f6}
+
+
+/* ---------- Refined visual system ---------- */
+:root{
+  --bg:#f4f7fc;
+  --card:#ffffff;
+  --tx:#172238;
+  --mu:#68758b;
+  --bd:#e4eaf3;
+  --ac:#4f63df;
+  --ac2:#0f9f91;
+  --soft:#eef1ff;
+  --nav:rgba(12,20,38,.92);
+  --sh:0 14px 38px rgba(28,42,75,.075);
+}
+[data-theme=dark]{
+  --bg:#09111f;
+  --card:#111c2e;
+  --tx:#e6edf8;
+  --mu:#9aa9bf;
+  --bd:#25344c;
+  --ac:#91a2ff;
+  --ac2:#51d4c1;
+  --soft:#1a2741;
+  --nav:rgba(7,13,25,.94);
+  --sh:0 16px 42px rgba(0,0,0,.24);
+}
+*{scrollbar-color:var(--bd) transparent}
+body{
+  background:radial-gradient(ellipse at 12% 8%,rgba(79,99,223,.055),transparent 30%),var(--bg);
+  letter-spacing:-.01em;
+}
+::selection{background:rgba(79,99,223,.2);color:var(--tx)}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:3px}
+.skip-link{
+  position:fixed;top:-60px;left:1rem;z-index:4000;
+  padding:.7rem 1rem;border-radius:10px;background:#fff;color:#172238;
+  font-weight:700;box-shadow:var(--sh);transition:top .2s;
+}
+.skip-link:focus{top:1rem}
+#bar{height:3px;background:linear-gradient(90deg,#6579f5,#31c9b3)}
+nav{box-shadow:0 8px 26px rgba(5,12,25,.12)}
+.ni{max-width:1180px;height:70px}
+.brand{font-size:1.05rem;letter-spacing:-.04em}
+.brand span{color:#69d6c6}
+.nl{gap:.25rem}
+.nl a{padding:.52rem .85rem;font-size:.82rem}
+.nl .cta{border-radius:999px;padding-inline:1rem;background:linear-gradient(135deg,#4f63df,#3b82d4)}
+#theme,#burger{width:38px;height:38px;border-radius:12px;transition:background .2s,border-color .2s,transform .2s}
+#theme:hover,#burger:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.hero{
+  isolation:isolate;
+  padding:6rem 1.5rem 4.5rem;
+  background:radial-gradient(ellipse at 18% 15%,rgba(76,100,238,.28),transparent 36%),
+             radial-gradient(ellipse at 85% 70%,rgba(15,159,145,.18),transparent 32%),
+             linear-gradient(145deg,#080f20 0%,#111d34 55%,#152941 100%);
+}
+.hero:before{inset:0;width:auto;height:auto;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.av{width:158px;height:158px;border:5px solid rgba(255,255,255,.16);box-shadow:0 0 0 10px rgba(255,255,255,.035),0 22px 65px rgba(31,89,220,.28);margin-bottom:1.5rem}
+h1{font-size:clamp(2.5rem,6vw,4rem);letter-spacing:-.065em}
+.role{font-size:1rem;letter-spacing:-.02em;color:#9aafff;margin:.8rem 0 .55rem}
+.badge{padding:.42rem 1rem;border-radius:999px;font-weight:600;letter-spacing:0;background:rgba(19,185,145,.12);border-color:rgba(94,234,212,.22);margin:.7rem 0 1.15rem}
+.hero>p[style*="color:#94a3b8"]{letter-spacing:.01em}
+.hl{gap:.65rem;margin-top:.3rem}
+.hl a{padding:.62rem 1rem;border-radius:12px;font-size:.82rem;background:rgba(255,255,255,.065);border-color:rgba(255,255,255,.13)}
+.hl a:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.12)}
+.hl .p{background:linear-gradient(135deg,#5369ec,#3f80df);border-color:transparent}
+.hl .t{background:linear-gradient(135deg,#0d9b8c,#087e83);border-color:transparent}
+.stats{gap:.85rem;margin:2.3rem auto 0;max-width:760px}
+.stats>div{min-width:150px;padding:.85rem 1.25rem;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.055);backdrop-filter:blur(10px)}
+.stats b{font-size:1.8rem;color:#a8b7ff;line-height:1.2}
+.stats span{display:block;margin-top:.2rem;color:#b7c4d8;font-size:.75rem;letter-spacing:.02em}
+section{max-width:1180px;padding:5.2rem 1.5rem}
+.alt{max-width:none;background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(248,250,255,.8));border-block:1px solid var(--bd)}
+[data-theme=dark] .alt{background:linear-gradient(180deg,rgba(17,28,46,.92),rgba(13,23,39,.95))}
+.alt>.w{max-width:1180px}
+h2{font-size:clamp(1.75rem,3vw,2.2rem);font-weight:800;letter-spacing:-.055em;margin-bottom:2.5rem}
+h2:after{width:42px;height:4px;border-radius:20px;margin:.7rem auto 0;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+#about h2:before,#experience h2:before,#publications h2:before,#projects h2:before,#skills h2:before,#education h2:before{
+  display:block;margin-bottom:.45rem;color:var(--ac);font:700 .68rem 'JetBrains Mono',monospace;letter-spacing:.18em;
+}
+#about h2:before{content:"PROFILE"}
+#experience h2:before{content:"CAREER"}
+#publications h2:before{content:"RESEARCH"}
+#projects h2:before{content:"SELECTED WORK"}
+#skills h2:before{content:"EXPERTISE"}
+#education h2:before{content:"BACKGROUND"}
+.card{padding:1.65rem;border-radius:19px;border-color:var(--bd);box-shadow:var(--sh);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ac) 30%,var(--bd));box-shadow:0 18px 44px rgba(28,42,75,.11)}
+[data-theme=dark] .card:hover{box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.g2{gap:1.25rem}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:1.15rem}
+h3{font-size:1.02rem;font-weight:750;letter-spacing:-.025em;line-height:1.4}
+p,li{font-size:.9rem;line-height:1.78}
+li{margin:.36rem 0 .36rem 1.1rem;padding-left:.12rem}
+.tl{border-left:2px solid var(--bd);padding-left:1.65rem}
+.ti{margin-bottom:1.25rem}
+.ti:before{left:-2.28rem;top:1.55rem;width:12px;height:12px}
+.ti .card{padding:1.45rem 1.55rem}
+.hd{align-items:center;gap:.8rem}
+.hd h3{margin-bottom:.2rem}
+.org{font-size:.84rem}
+.dt{padding:.34rem .75rem;border:1px solid var(--bd);border-radius:999px;font-weight:600;font-size:.72rem;white-space:nowrap}
+.det{margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--bd)}
+.sub{font-size:.74rem;letter-spacing:.015em}
+.hint{font-size:.76rem}
+.bar{gap:.55rem;margin-bottom:1.4rem}
+.chip{border:1px solid var(--bd);padding:.56rem 1rem;border-radius:999px;font-size:.78rem;box-shadow:0 2px 6px rgba(20,35,65,.035)}
+.chip:hover{border-color:var(--ac);color:var(--ac)}
+.chip.on{background:linear-gradient(135deg,var(--ac),#3e83d8);border-color:transparent;color:#fff;box-shadow:0 7px 16px rgba(79,99,223,.2)}
+#q{padding:.62rem 1rem;border:1px solid var(--bd);border-radius:999px;min-height:40px}
+#q:focus{outline:3px solid rgba(79,99,223,.14);border-color:var(--ac)}
+.pub{gap:.7rem;align-items:center;padding:1.15rem 1.25rem;margin-bottom:.8rem}
+.pub .i{min-width:min(220px,100%)}
+.pub .i b{line-height:1.5;letter-spacing:-.015em}
+.pub small{line-height:1.55;margin-top:.18rem}
+.b{border-radius:999px;padding:.28rem .65rem;letter-spacing:.04em;font-size:.63rem}
+.lk{padding:.48rem .82rem;border-radius:999px;white-space:nowrap;transition:background .2s,transform .2s}
+.lk:hover{transform:translateY(-1px);background:var(--ac);color:#fff}
+.tag{padding:.34rem .72rem;border:1px solid color-mix(in srgb,var(--ac) 12%,transparent);border-radius:999px;font-size:.72rem;margin:.18rem .12rem .18rem 0}
+.tech{font-size:.7rem;letter-spacing:.01em;line-height:1.7}
+.hi{display:inline-flex;align-items:center;padding:.25rem .65rem;background:rgba(16,185,129,.09);border-radius:999px;font-size:.72rem}
+.edu{align-items:center;padding:1.5rem 1.65rem}
+.gpa{border-radius:999px;padding:.38rem .85rem;font-size:.78rem;white-space:nowrap}
+#education .card[style*="background:#fffdf5"]{background:linear-gradient(135deg,#fffaf0,#fffdf8)!important;border:1px solid #f4dfad!important;border-radius:20px}
+[data-theme=dark] #education .card[style*="background:#fffdf5"]{background:linear-gradient(135deg,#2b281f,#252419)!important;border-color:#65542d!important}
+footer{background:radial-gradient(ellipse at 50% 0,rgba(75,99,224,.22),transparent 45%),#080f1e;padding:3.2rem 1.5rem}
+footer h3{font-size:1.3rem;letter-spacing:-.03em}
+.cf{max-width:560px;gap:.75rem;margin:1.5rem auto}
+.cf input,.cf textarea{padding:.8rem 1rem;border:1px solid rgba(148,163,184,.25);border-radius:12px;background:rgba(255,255,255,.06);transition:border-color .2s,background .2s}
+.cf input:focus,.cf textarea:focus{outline:none;border-color:#7c8fff;background:rgba(255,255,255,.09)}
+.cf button{padding:.85rem 1rem;border-radius:12px;background:linear-gradient(135deg,#5369ec,#347ed7);transition:transform .2s,filter .2s}
+.cf button:hover{background:linear-gradient(135deg,#6377f4,#438de5);transform:translateY(-1px)}
+footer>div>a{transition:color .2s}
+footer>div>a:hover{color:#a8b7ff}
+#top{box-shadow:0 8px 22px rgba(40,70,180,.25);width:46px;height:46px}
+#toast{border:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+@media(max-width:900px){
+  .ni{height:64px}
+  .nl{top:64px;gap:.25rem;padding:1rem 1.2rem 1.25rem;box-shadow:0 18px 28px rgba(0,0,0,.2)}
+  .nl a{width:100%;text-align:center;padding:.7rem 1rem}
+  .hero{padding:5rem 1.2rem 3.6rem}
+  section{padding:4.3rem 1.2rem}
+}
+@media(max-width:600px){
+  .av{width:136px;height:136px}
+  h1{font-size:2.45rem}
+  .role{font-size:.88rem}
+  .badge{max-width:95%;font-size:.72rem;line-height:1.5}
+  .hl{gap:.48rem}
+  .hl a{font-size:.76rem;padding:.55rem .75rem}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1.8rem}
+  .stats>div{min-width:0;padding:.72rem .35rem;border-radius:12px}
+  .stats b{font-size:1.45rem}
+  .stats span{font-size:.65rem;line-height:1.35}
+  section{padding:3.7rem 1rem}
+  h2{margin-bottom:2rem}
+  .card{padding:1.25rem;border-radius:16px}
+  .ti .card{padding:1.2rem}
+  .tl{padding-left:1.2rem;margin-left:.35rem}
+  .ti:before{left:-1.78rem}
+  .hd{align-items:flex-start}
+  .dt{font-size:.66rem}
+  .pub{padding:1rem;gap:.55rem}
+  .pub .i{flex-basis:100%;order:3}
+  .pub .lk{margin-left:auto}
+  #q{width:100%;min-width:0}
+  .edu{align-items:flex-start}
+  .gpa{margin-top:.3rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#about">Skip to content</a>
 <div id="bar"></div>
-<nav><div class="ni"><a href="#hero" class="brand">Home</a>
+<nav aria-label="Main navigation"><div class="ni"><a href="#hero" class="brand">Aurnob<span>.</span></a>
 <ul class="nl" id="nl"></ul>
 <div style="display:flex;gap:.5rem"><button id="theme" aria-label="Toggle theme">🌙</button><button id="burger" aria-label="Menu">☰</button></div></div></nav>
 
@@ -100,7 +274,7 @@ footer a{color:#60a5fa;margin:.4rem .7rem;display:inline-block;font-size:.9rem}
 <img class="av" src="https://github.com/INCREDIBLE-AURNOB/portfolio/blob/main/Image.jpeg?raw=true" alt="Al Rafi Aurnob">
 <h1>Al Rafi Aurnob</h1>
 <p class="role" id="role"></p>
-<div class="badge"><i></i> Now: AI Automation Engineer @ Metal Plus (Grameenphone)</div><span class="views" id="views" title="Portfolio views">👁 <span id="vc">–</span></span>
+<div class="badge"><i></i> Now: AI Automation Engineer @ Metal Plus (Grameenphone)</div>
 <p style="color:#94a3b8;font-size:.9rem;margin-bottom:1.2rem">📍 Kuril, Vatara, Dhaka, Bangladesh</p>
 <div class="hl" id="hl"></div>
 <div class="stats" id="stats"></div>
@@ -152,16 +326,24 @@ if(del&&--ci===0){del=false;ri=(ri+1)%roles.length}setTimeout(ty,del?35:70)})();
 // experience
 const exp=[
 ["AI Automation Engineer","Metal Plus Limited — client: Grameenphone (Contractual)","Sep 2026 – Present",1,[
-["Governance Action Point Tracker","TypeScript · React · NestJS · PostgreSQL · Prisma",["Full-stack platform automating action tracking, overdue identification, performance scoring and reporting across teams and partners.","Excel/JSON import ETL with normalization, schema validation, duplicate detection and transactional writes across 26 standardized fields.","Closure-rate, deadline-compliance, overdue-aging and weighted-ranking analytics; automated Excel/JSON exports and PowerPoint reports.","REST APIs with role-based & geographic access control, session auth, audit logging and automated backend/frontend tests."]],
-["HSS Governance — Compliance Scoring & Workflow Platform","TypeScript · Python · NestJS · React · PostgreSQL · Prisma · Docker",["Compliance automation for 6 regional circles and 51 subcenters with automated scoring and hierarchical aggregation.","Converted Excel business logic into a reusable TypeScript rules engine with an Excel-compatible formula evaluator (dependency recalculation, circular-reference detection, traceable calculations).","Configurable Excel ingestion pipelines; PostgreSQL models with configuration versioning and concurrent-edit conflict detection; Python regression tests against Excel-derived results."]]]],
+["Governance Action Point Tracker","Workflow Automation · ETL Pipelines · TypeScript · React · NestJS · PostgreSQL · Prisma",["Engineered an end-to-end business workflow automation platform for governance action-point management, automating task tracking, overdue detection, closure monitoring, performance scoring and operational reporting across teams and partners.","Built automated Excel/JSON data-ingestion and ETL pipelines with normalization, schema validation, duplicate detection and transactional PostgreSQL writes across 26 standardized fields.","Developed business-rule-driven operational analytics for closure rates, deadline compliance, overdue aging and weighted performance rankings; automated Excel/JSON exports and PowerPoint report generation.","Implemented REST API integrations and secure workflow access through role-based and geographic access controls, session authentication and audit logging; added automated backend and frontend tests to improve reliability."]],
+["HSS Governance — Compliance Scoring & Workflow Platform","Business Process Automation · Rules Engine · Data Integration · TypeScript · Python · NestJS · React · PostgreSQL · Prisma · Docker",["Delivered a compliance workflow automation and scoring platform for 6 regional circles and 51 subcenters, enabling automated score calculation and hierarchical aggregation.","Translated spreadsheet-based business processes into a reusable TypeScript rules engine and Excel-compatible formula evaluator, supporting dependency recalculation, circular-reference detection and traceable calculations.","Developed configurable Excel data-ingestion pipelines and PostgreSQL-backed configuration versioning; added concurrent-edit conflict detection and Python regression tests to verify calculation consistency against Excel-derived results."]]]],
 ["Research Assistant","Green University of Bangladesh","Jun 2026 – Present",1,[["Research topics","",["TopoCausalMIL: Topology-informed, causally deconfounded Multiple Instance Learning for omics-free treatment response prediction.","Calibrated Support: reducing harmful LLM sycophancy without removing useful emotional validation."]]]],
 ["Research Data Analyst / Research Assistant","Advanced Machine Intelligence Research Lab (AMIR Lab)","Sep 2024 – Apr 2026",0,[["","",["Privacy-preserving federated learning with homomorphic encryption for Parkinson’s diagnosis & kidney imaging (IEEE Access, ICONIP 2024).","Explainable DL pipelines (Grad-CAM & SHAP) for diabetes, blood cell and cancer diagnosis.","Multimodal & hybrid architectures (CNN-Transformer, FedFusionNet) — Information Fusion (IF 17.4).","Generative AI (diffusion, GANs) for augmentation & fire detection; transfer learning (EfficientNet, BiT).","Biomedical data pipelines reducing preprocessing time by 45%."]]]],
 ["Data Scientist & Analyst (Intern)","ACI Motors Ltd","Feb 2024 – May 2024",0,[["","",["Python & SQL analysis of crop yield, harvester GPS and credit data — reporting turnaround −40%.","Power BI & Looker Studio KPI dashboards for 3+ teams — manual reporting −50%.","Credit movement anomaly tracker (+35% data accuracy); collaborative-filtering recommender (+38% relevance); geospatial route optimization (+20%)."]]]],
-["Assistant Investigator","AIRIL — AI Research & Innovation Lab","Nov 2023 – Aug 2024",0,[["","",["Built a hybrid CNN–Transformer model with XAI reaching 98.65% accuracy on histopathology images.","Research in deep learning, federated learning & GANs."]]]],
+["Assistant Investigator","AIRIL — AI Research & Innovation Lab","Nov 2023 – Aug 2024",0,[["","",["Built a hybrid CNN–Transformer model with explainable AI for histopathology image classification.","Research in deep learning, federated learning & GANs."]]]],
 ["Co-Founder","Learnify Research Lab (LRL)","Dec 2023 – Present",1,[["","",["Leading research initiatives, managing collaborative projects and mentoring team members."]]]]];
 $("#exp").innerHTML=exp.map(([t,o,d,c,secs])=>`<div class="ti rv ${c?'cur':''}"><div class="card"><div class="hd"><div><h3>${t}</h3><div class="org">${o}</div></div><span class="dt">${d}</span></div><div class="det">${secs.map(([n,s,b])=>`${n?`<div class="sub">${n}</div>`:''}${s?`<div class="tech">${s}</div>`:''}<ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</div></div></div>`).join("");
-document.querySelectorAll(".ti .hd").forEach(h=>h.onclick=()=>h.closest(".ti").classList.toggle("open"));
-document.querySelector(".ti").classList.add("open");
+document.querySelector(".ti")?.classList.add("open");
+document.querySelectorAll(".ti .hd").forEach(h=>{
+  const item=h.closest(".ti");
+  h.setAttribute("role","button");
+  h.setAttribute("tabindex","0");
+  h.setAttribute("aria-expanded",String(item.classList.contains("open")));
+  const toggle=()=>{item.classList.toggle("open");h.setAttribute("aria-expanded",String(item.classList.contains("open")))};
+  h.onclick=toggle;
+  h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}};
+});
 
 // publications [type,title,authors,venue,IF,url]
 const pubs=[
@@ -193,7 +375,7 @@ $("#q").oninput=rp;rp();
 const pr=[
 ["Full-Stack","Governance Action Point Tracker","TypeScript · React · NestJS · Prisma","Automated action tracking, overdue detection, scoring and PowerPoint/Excel reporting for Grameenphone governance reviews.","🏢 Production — Grameenphone"],
 ["Full-Stack","HSS Compliance Scoring Platform","TypeScript · Python · PostgreSQL · Docker","Excel-compatible formula engine and scoring platform covering 6 circles and 51 subcenters.","🏢 Production — Grameenphone"],
-["AI / Research","DeepResVit: Ovarian Cancer Classification","PyTorch · ResNet152 · ViT · Grad-CAM++","Hybrid CNN-ViT on histopathology images — 98.65% test accuracy with Grad-CAM++ explainability.","🏆 Published at ICICT 2024"],
+["AI / Research","DeepResVit: Ovarian Cancer Classification","PyTorch · ResNet152 · ViT · Grad-CAM++","Hybrid CNN-ViT for histopathology image classification with Grad-CAM++ explainability.","🏆 Published at ICICT 2024"],
 ["AI / Research","Federated Learning for Parkinson’s","OpenFL · Flower · CKKS HE","Secure FL pipeline with CKKS encryption; Non-IID robustness +28%.","🏆 Published in IEEE Access"],
 ["AI / Research","AI Policy Chatbot (RAG / LLM)","Python · LangChain · ChromaDB · OpenAI","RAG over 50+ policy PDFs, ~92% retrieval relevance, sub-second search across 10,000+ sections, lookup time −70%.",""],
 ["AI / Research","AI-Powered Sales CRM","Python · Scikit-Learn · REST API","Lead scoring & persona pipeline: qualified-lead accuracy +38%, manual follow-ups −65%, response time −45%.",""],
@@ -209,7 +391,7 @@ $("#sk").innerHTML=Object.entries(sk).map(([k,v])=>`<div class="card rv"><h3>${k
 $("#ed").innerHTML=[["American International University – Bangladesh (AIUB)","B.Sc. in CSE · Major: Information Systems · Jan 2020 – Apr 2025 · Thesis: Enhanced Classification of Rice Plant Diseases Using Ensemble Models with BiT-ResNet","Courses: Machine Learning, Computer Vision, Data Mining, Probability & Statistics, Advanced DBMS, DSA","CGPA 3.59 / 4.0"],["Cantonment Public School and College, Rangpur","HSC — Science · 2017 – 2019","","GPA 5.0 / 5.0"],["Birganj Pilot Government High School, Dinajpur","SSC — Science · 2017","","GPA 5.0 / 5.0"]].map(e=>`<div class="card edu rv"><div><h3>${e[0]}</h3><p>${e[1]}</p>${e[2]?`<p style="font-size:.82rem">${e[2]}</p>`:""}</div><span class="gpa">${e[3]}</span></div>`).join("");
 
 // stats counters
-const st=[[10,"+","Publications"],[6,"","Journal papers"],[51,"","Subcenters served"],[98.65,"%","Best model accuracy"]];
+const st=[[10,"+","Publications"],[6,"","Journal papers"],[51,"","Subcenters served"]];
 $("#stats").innerHTML=st.map(s=>`<div><b data-t="${s[0]}" data-s="${s[1]}">0</b><span>${s[2]}</span></div>`).join("");
 function count(el){const t=+el.dataset.t,d=t%1?2:0;let s=null;(function f(ts){s=s||ts;const p=Math.min((ts-s)/1400,1);el.textContent=(t*p).toFixed(d)+el.dataset.s;if(p<1)requestAnimationFrame(f)})(performance.now())}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
@@ -228,9 +410,6 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");se
 $("#cp").onclick=e=>{e.preventDefault();navigator.clipboard.writeText("aurnob.work@gmail.com").then(()=>toast("Email copied ✓"),()=>toast("aurnob.work@gmail.com"))};
 $("#sh").onclick=e=>{e.preventDefault();const u=location.href;navigator.share?navigator.share({title:document.title,url:u}).catch(()=>{}):navigator.clipboard.writeText(u).then(()=>toast("Link copied ✓"))};
 $("#cs").onclick=()=>{const n=$("#cn").value.trim(),m=$("#cm").value.trim(),f=$("#ce").value.trim();if(!m)return toast("Please write a message");location.href="mailto:aurnob.work@gmail.com?subject="+encodeURIComponent("Portfolio message from "+(n||"a visitor"))+"&body="+encodeURIComponent(m+"\n\n— "+n+" "+f)};
-(async()=>{try{let seen=null;try{seen=sessionStorage.getItem("v")}catch(e){}
-const d=await(await fetch("https://api.counterapi.dev/v1/incredible-aurnob/portfolio"+(seen?"":"/up"))).json();
-$("#vc").textContent=Number(d.count).toLocaleString()+" views";try{sessionStorage.setItem("v","1")}catch(e){}}catch(e){$("#views").style.display="none"}})();
 $("#top").onclick=()=>scrollTo({top:0});
 
 // scroll: progress, back-to-top, active link
