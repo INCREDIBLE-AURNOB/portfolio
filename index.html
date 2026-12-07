@@ -81,6 +81,13 @@ footer a{color:#60a5fa;margin:.4rem .7rem;display:inline-block;font-size:.9rem}
 @media(max-width:900px){.g2{grid-template-columns:1fr}#burger{display:block}
 .nl{display:none;position:absolute;top:62px;left:0;right:0;background:#0a0f1a;flex-direction:column;padding:1rem}.nl.open{display:flex}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.views{display:inline-flex;gap:.4rem;align-items:center;font-size:.8rem;color:#cbd5e1;margin-left:.5rem}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%) translateY(30px);background:#111827;color:#fff;padding:.6rem 1.2rem;border-radius:22px;font-size:.85rem;opacity:0;transition:.3s;z-index:3000;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.cf{max-width:480px;margin:1.2rem auto;display:grid;gap:.6rem;text-align:left}
+.cf input,.cf textarea{width:100%;padding:.65rem .9rem;border-radius:10px;border:1px solid #25324a;background:#131c2e;color:#e2e8f0;font:.88rem Inter}
+.cf button{padding:.7rem;border:0;border-radius:10px;background:#2563eb;color:#fff;font:600 .9rem Inter;cursor:pointer}
+.cf button:hover{background:#3b82f6}
 </style>
 </head>
 <body>
@@ -93,7 +100,7 @@ footer a{color:#60a5fa;margin:.4rem .7rem;display:inline-block;font-size:.9rem}
 <img class="av" src="https://github.com/INCREDIBLE-AURNOB/portfolio/blob/main/Image.jpeg?raw=true" alt="Al Rafi Aurnob">
 <h1>Al Rafi Aurnob</h1>
 <p class="role" id="role"></p>
-<div class="badge"><i></i> Now: AI Automation Engineer @ Metal Plus (Grameenphone)</div>
+<div class="badge"><i></i> Now: AI Automation Engineer @ Metal Plus (Grameenphone)</div><span class="views" id="views" title="Portfolio views">👁 <span id="vc">–</span></span>
 <p style="color:#94a3b8;font-size:.9rem;margin-bottom:1.2rem">📍 Kuril, Vatara, Dhaka, Bangladesh</p>
 <div class="hl" id="hl"></div>
 <div class="stats" id="stats"></div>
@@ -120,9 +127,11 @@ footer a{color:#60a5fa;margin:.4rem .7rem;display:inline-block;font-size:.9rem}
 <p style="color:#334155">Research grant from <b>King Saud University</b>, Riyadh — Grant No. <b style="color:#b45309">RSPD2024R1027</b></p>
 <p style="font-size:.85rem;color:#475569">“Secure Federated Learning for Parkinson’s Disease: Non-IID Data Partitioning and Homomorphic Encryption Strategies” — 2024</p></div></div></section>
 
-<footer id="contact"><h3 style="color:#fff">Get In Touch</h3><div id="fl"></div>
+<footer id="contact"><h3 style="color:#fff">Get In Touch</h3>
+<div class="cf"><input id="cn" placeholder="Your name"><input id="ce" placeholder="Your email"><textarea id="cm" rows="4" placeholder="Your message"></textarea><button id="cs">Send message ✉️</button></div>
+<div><a href="#" id="cp">📋 Copy email</a><a href="#" id="sh">🔗 Share portfolio</a></div><div id="fl"></div>
 <p style="font-size:.8rem;color:#64748b;margin-top:1rem">© <span id="yr"></span> Al Rafi Aurnob. All rights reserved.</p></footer>
-<button id="top" aria-label="Back to top">↑</button>
+<div id="toast"></div><button id="top" aria-label="Back to top">↑</button>
 
 <script>
 const $=s=>document.querySelector(s),E=(h)=>h;
@@ -215,6 +224,13 @@ function setTh(t){th=t;root.dataset.theme=t;$("#theme").textContent=t==="dark"?"
 setTh(th);$("#theme").onclick=()=>setTh(th==="dark"?"light":"dark");
 $("#burger").onclick=()=>$("#nl").classList.toggle("open");
 $("#nl").onclick=()=>$("#nl").classList.remove("open");
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200)}
+$("#cp").onclick=e=>{e.preventDefault();navigator.clipboard.writeText("aurnob.work@gmail.com").then(()=>toast("Email copied ✓"),()=>toast("aurnob.work@gmail.com"))};
+$("#sh").onclick=e=>{e.preventDefault();const u=location.href;navigator.share?navigator.share({title:document.title,url:u}).catch(()=>{}):navigator.clipboard.writeText(u).then(()=>toast("Link copied ✓"))};
+$("#cs").onclick=()=>{const n=$("#cn").value.trim(),m=$("#cm").value.trim(),f=$("#ce").value.trim();if(!m)return toast("Please write a message");location.href="mailto:aurnob.work@gmail.com?subject="+encodeURIComponent("Portfolio message from "+(n||"a visitor"))+"&body="+encodeURIComponent(m+"\n\n— "+n+" "+f)};
+(async()=>{try{let seen=null;try{seen=sessionStorage.getItem("v")}catch(e){}
+const d=await(await fetch("https://api.counterapi.dev/v1/incredible-aurnob/portfolio"+(seen?"":"/up"))).json();
+$("#vc").textContent=Number(d.count).toLocaleString()+" views";try{sessionStorage.setItem("v","1")}catch(e){}}catch(e){$("#views").style.display="none"}})();
 $("#top").onclick=()=>scrollTo({top:0});
 
 // scroll: progress, back-to-top, active link
